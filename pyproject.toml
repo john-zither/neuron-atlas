@@ -1,0 +1,19 @@
+[project]
+name = "neuron-atlas"
+version = "0.1.0"
+description = "Find which MLP neurons of a small LLM each exam question relies on, cluster questions by those neurons, and test whether each cluster's neurons alone can answer it."
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    "torch>=2.6",
+    "transformers>=4.51",
+    "accelerate>=1.5",
+    "datasets>=3.0",
+    "numpy",
+    "scikit-learn",
+    "matplotlib",
+    "requests",
+    "sentence-transformers",
+]
+
+[tool.uv]
+package = false
