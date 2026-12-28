@@ -28,6 +28,13 @@ class Question:
         opts = "\n".join(f"{L}. {c}" for L, c in zip(LETTERS, self.choices))
         return f"Question: {self.question.strip()}\n{opts}\nAnswer:"
 
+    def rotated(self, r: int) -> "Question":
+        """Same question with the options shifted r places: the option at
+        index i moves to index (i + r) % 4. Used to cancel the answer
+        letter out of every measurement (see attribute.py)."""
+        ch = [self.choices[(j - r) % 4] for j in range(4)]
+        return Question(self.qid, self.subject, self.question, ch, (self.answer + r) % 4)
+
     @property
     def split(self) -> str:
         """'build' (70%) is used to form clusters and pick neuron sets;

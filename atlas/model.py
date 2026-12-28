@@ -55,6 +55,17 @@ def option_logits(tok, model, prompts: list[str], batch_size: int = 8) -> torch.
     return torch.cat(out)
 
 
+def content_logits(tok, model, qs, prompt_fn, batch_size: int = 8) -> torch.Tensor:
+    """Ask each question in all 4 option rotations and average the logits
+    per option *content*. Returns [n, 4, 4] (rotation, content index).
+    The model's letter-free answer is argmax of .mean(1)."""
+    prompts = [prompt_fn(q.rotated(r)) for q in qs for r in range(4)]
+    L = option_logits(tok, model, prompts, batch_size).view(len(qs), 4, 4)  # [q, r, letter]
+    # content i sits at letter (i + r) % 4 in rotation r
+    idx = torch.tensor([[(i + r) % 4 for i in range(4)] for r in range(4)])
+    return torch.gather(L, 2, idx.expand(len(qs), 4, 4))
+
+
 @contextlib.contextmanager
 def keep_only(model, keep: torch.Tensor | None, mean: torch.Tensor):
     """Mean-ablate every MLP neuron not in `keep`.
