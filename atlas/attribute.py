@@ -33,6 +33,7 @@ separately and used only to score pruned models.
 """
 from __future__ import annotations
 
+import os
 import sys
 import time
 from pathlib import Path
@@ -170,7 +171,10 @@ def run(tok, model, qs):
         done[i] = True
         if j % 250 == 0 or j == len(todo) - 1:
             mm.flush()
-            np.save(DONE, done)
+            # write-then-rename: a shutdown mid-save must not corrupt the
+            # checkpoint (the job is routinely stopped and resumed)
+            np.save(DONE.with_suffix(".tmp.npy"), done)
+            os.replace(DONE.with_suffix(".tmp.npy"), DONE)
             r = (j + 1) / (time.time() - t0)
             print(f"{done.sum()}/{n}  {r:.2f} q/s  eta {(len(todo)-j)/r/60:.0f} min", flush=True)
     print("done", done.sum())
