@@ -15,7 +15,7 @@ from transformers import AutoModelForCausalLM, AutoTokenizer
 
 from .data import LETTERS
 
-MODEL_ID = "allenai/OLMo-2-0425-1B"
+from .config import MODEL_ID  # noqa: E402  (chosen by ATLAS_MODEL)
 
 
 def load(dtype=torch.float16, device="cuda"):

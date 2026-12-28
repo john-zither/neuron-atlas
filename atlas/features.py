@@ -25,11 +25,11 @@ from pathlib import Path
 import numpy as np
 from sklearn.decomposition import PCA
 
-from .attribute import ANSWERS, ATTR
+from .attribute import ANSWERS, ATTR, DONE, QIDS
+from .config import DATA
 from .contamination import OUT as CONTAM
 from .data import load_mmlu
 
-N_ALL = 16 * 8192
 TOP_NEURONS = 20000
 N_PCS = 64
 CHUNK = 512
@@ -46,7 +46,8 @@ def contamination_status() -> dict[int, str]:
 @lru_cache
 def table():
     """Per-question metadata as numpy arrays."""
-    qs = load_mmlu()
+    allq = load_mmlu()
+    qs = [allq[i] for i in np.load(QIDS)] if QIDS.exists() else allq
     z = np.load(ANSWERS)
     st = contamination_status()
     logits = z["logits"]
@@ -57,7 +58,7 @@ def table():
         "answer": np.array([q.answer for q in qs]),
         "subject": np.array([q.subject for q in qs]),
         "build": np.array([q.split == "build" for q in qs]),
-        "done": z["done"],
+        "done": np.load(DONE) if DONE.exists() else np.zeros(len(qs), bool),
         "status": np.array([st.get(q.qid, "unchecked") for q in qs]),
     }
 
@@ -71,7 +72,13 @@ def eligible(require_checked: bool = True) -> np.ndarray:
 
 
 def attr_memmap():
-    return np.memmap(ATTR, dtype=np.float16, mode="r", shape=(len(table()["qs"]), N_ALL))
+    n = len(table()["qs"])
+    return np.memmap(ATTR, dtype=np.float16, mode="r").reshape(n, -1)
+
+
+def n_all() -> int:
+    """Neurons per question for the current model (layers x MLP width)."""
+    return attr_memmap().shape[1]
 
 
 def _rows(mm, idx, letter_means=None):
@@ -87,7 +94,7 @@ def _rows(mm, idx, letter_means=None):
 
 def letter_means(mm, bidx):
     pred = table()["pred"]
-    s = np.zeros((4, N_ALL), np.float64)
+    s = np.zeros((4, mm.shape[1]), np.float64)
     n = np.zeros(4)
     for sl, x in _rows(mm, bidx):
         for L in range(4):
@@ -97,7 +104,7 @@ def letter_means(mm, bidx):
     return (s / n[:, None]).astype(np.float32)
 
 
-def build(require_checked: bool = True, out: Path = Path("data/features.npz")):
+def build(require_checked: bool = True, out: Path = DATA / "features.npz"):
     t = table()
     mm = attr_memmap()
     ok = eligible(require_checked)
@@ -105,7 +112,7 @@ def build(require_checked: bool = True, out: Path = Path("data/features.npz")):
     bidx = np.flatnonzero(ok & t["build"])
 
     lm = letter_means(mm, bidx)
-    score = np.zeros(N_ALL, np.float64)
+    score = np.zeros(mm.shape[1], np.float64)
     for _, x in _rows(mm, bidx, lm):
         score += np.abs(x).sum(0)
     neurons = np.sort(np.argsort(score)[::-1][:TOP_NEURONS])

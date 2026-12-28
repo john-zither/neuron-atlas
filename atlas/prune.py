@@ -36,11 +36,11 @@ import torch
 from . import model as M
 from .attribute import MEANS
 from .cluster import OUT as CLUSTERS
-from .features import N_ALL, _rows, attr_memmap, table
+from .features import _rows, attr_memmap, n_all, table
 from .prompting import prompt
 
 PER_CLUSTER = 120
-RUNS = Path("runs")
+from .config import DATA, RUNS  # noqa: E402
 
 
 def load_clusters():
@@ -50,11 +50,11 @@ def load_clusters():
 
 def rankings(qid, label, k, isb):
     """Mean normalised attribution per neuron: one row per cluster, plus global."""
-    path = Path(f"data/rankings_k{k}.npy")
+    path = DATA / f"rankings_k{k}.npy"
     if path.exists():
         return np.load(path)
     mm = attr_memmap()
-    sums = np.zeros((k + 1, N_ALL), np.float64)
+    sums = np.zeros((k + 1, n_all()), np.float64)
     counts = np.zeros(k + 1)
     bq, bl = qid[isb], label[isb]
     lab = dict(zip(bq, bl))
@@ -80,7 +80,7 @@ def heldout_sample(qid, label, k, isb):
 
 
 def keep_mask(order: np.ndarray, n: int) -> torch.Tensor:
-    m = torch.zeros(N_ALL)
+    m = torch.zeros(n_all())
     m[torch.from_numpy(order[:n].copy())] = 1
     return m.view(16, 8192)
 
@@ -107,11 +107,11 @@ def sweep(fracs=(0.005, 0.01, 0.02, 0.05, 0.1, 0.2, 0.4)):
     sample = np.concatenate(list(heldout_sample(qid, label, k, isb).values()))
     ev = Evaluator()
     rng = np.random.default_rng(1)
-    rows = [{"set": "full", "n": N_ALL, "acc_agree": ev.score(None, sample)}]
+    rows = [{"set": "full", "n": n_all(), "acc_agree": ev.score(None, sample)}]
     print(rows[-1], flush=True)
     for f in fracs:
-        n = int(f * N_ALL)
-        for name, order in [("global", np.argsort(-R[k])), ("random", rng.permutation(N_ALL))]:
+        n = int(f * n_all())
+        for name, order in [("global", np.argsort(-R[k])), ("random", rng.permutation(n_all()))]:
             rows.append({"set": name, "n": n, "frac": f, "acc_agree": ev.score(keep_mask(order, n), sample)})
             print(rows[-1], flush=True)
     (RUNS / f"sweep_k{k}.json").write_text(json.dumps(rows, indent=1))
@@ -125,7 +125,7 @@ def matrix(n):
     rng = np.random.default_rng(1)
     sets = {f"c{c}": np.argsort(-R[c]) for c in range(k)}
     sets["global"] = np.argsort(-R[k])
-    sets["random"] = rng.permutation(N_ALL)
+    sets["random"] = rng.permutation(n_all())
     sets["full"] = None
     res = {}
     for name, order in sets.items():

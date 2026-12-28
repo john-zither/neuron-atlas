@@ -41,14 +41,15 @@ import numpy as np
 import torch
 
 from . import model as M
+from .config import DATA, DEFAULT, NAME, compare_qids
 from .data import load_mmlu
 from .prompting import prompt
 
-DATA = Path("data")
 MEANS = DATA / "neuron_means.pt"
 ATTR = DATA / "attr_rot.f16"         # memmap [n_questions, layers*width] float16
 ANSWERS = DATA / "answers_rot.npz"   # logits [n,4] (content order, rotation-mean), logits_rot [n,4,4]
 DONE = DATA / "attr_rot_done.npy"
+QIDS = DATA / "qids.npy"           # MMLU row of each memmap row (comparison models use a subset)
 BATCH = 2  # rotations per backward pass; 4 OOMs on 6 GB
 
 
@@ -176,8 +177,12 @@ def run(tok, model, qs):
 
 
 def main():
-    DATA.mkdir(exist_ok=True)
+    DATA.mkdir(parents=True, exist_ok=True)
     qs = load_mmlu()
+    if NAME != DEFAULT:
+        keep = compare_qids(qs)
+        qs = [qs[i] for i in keep]
+    np.save(QIDS, np.array([q.qid for q in qs]))
     tok, model = M.load()
     {"means": compute_means, "answers": answers, "run": run}[sys.argv[1]](tok, model, qs)
 

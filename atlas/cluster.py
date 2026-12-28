@@ -26,10 +26,11 @@ from sklearn.cluster import KMeans
 from sklearn.metrics import adjusted_mutual_info_score as ami
 from sklearn.metrics import adjusted_rand_score, silhouette_score
 
+from .config import DATA, RUNS
 from .features import table
 
-FEAT = Path("data/features.npz")
-OUT = Path("data/clusters.npz")
+FEAT = DATA / "features.npz"
+OUT = DATA / "clusters.npz"
 
 
 def load():
@@ -124,8 +125,8 @@ def fit(k):
     m = km(k, Z[isb])
     labels = m.predict(Z)
     np.savez(OUT, qid=qid, label=labels, k=k, build=isb)
-    Path("runs").mkdir(exist_ok=True)
-    describe(k, labels, qid, Path(f"runs/clusters_{k}.md"))
+    RUNS.mkdir(parents=True, exist_ok=True)
+    describe(k, labels, qid, RUNS / f"clusters_{k}.md")
     print(Counter(labels.tolist()))
 
 
