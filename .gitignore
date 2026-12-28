@@ -4,3 +4,4 @@ data/
 runs/
 *.npy
 *.f16
+data_contam.log

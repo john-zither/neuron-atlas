@@ -119,7 +119,18 @@ def run(tok, model, qs):
     t0 = time.time()
     for bi in range(0, len(todo), BATCH):
         idx = todo[bi : bi + BATCH]
-        a, lg = attribute_batch(tok, model, [prompt(qs[i]) for i in idx], mu, ids)
+        oom = False
+        try:
+            a, lg = attribute_batch(tok, model, [prompt(qs[i]) for i in idx], mu, ids)
+        except torch.OutOfMemoryError:
+            oom = True
+        if oom:
+            # The longest prompts don't fit two at a time. Retry one by one
+            # *outside* the except block: inside it, the traceback keeps the
+            # failed batch's tensors alive and the retry OOMs too.
+            torch.cuda.empty_cache()
+            parts = [attribute_batch(tok, model, [prompt(qs[i])], mu, ids) for i in idx]
+            a, lg = torch.cat([p[0] for p in parts]), torch.cat([p[1] for p in parts])
         if not torch.isfinite(a).all():
             raise RuntimeError(f"non-finite attribution in batch {idx}")
         mm[idx] = a.clamp(-65000, 65000).numpy().astype(np.float16)
