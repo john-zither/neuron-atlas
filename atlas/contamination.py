@@ -28,6 +28,8 @@ API = "https://api.infini-gram.io/"
 INDEX = "v4_olmo-2-1124-13b-instruct_llama"
 WINDOW = 20
 MIN_WORDS = 12
+WORKERS = 2   # 8 got throttled, 4 got 'Forbidden' after ~1k questions
+PAUSE = 0.25  # seconds after each successful call, per worker
 OUT = Path("data/contamination.jsonl")
 
 
@@ -46,7 +48,11 @@ def count(text: str) -> int:
             r = requests.post(API, json={"index": INDEX, "query_type": "count", "query": text}, timeout=60)
             j = r.json()
             if "count" in j:
+                time.sleep(PAUSE)
                 return int(j["count"])
+            if j.get("message") == "Forbidden":  # API's rate limiter: back off hard
+                time.sleep(60)
+                continue
             raise RuntimeError(j)
         except Exception:
             time.sleep(min(2**attempt, 30))
@@ -76,7 +82,7 @@ def main():
     done = set(load_status())
     todo = [q for q in load_mmlu() if q.qid not in done]
     print(f"{len(done)} done, {len(todo)} to check")
-    with OUT.open("a") as f, ThreadPoolExecutor(4) as pool:
+    with OUT.open("a") as f, ThreadPoolExecutor(WORKERS) as pool:
         for i, rec in enumerate(pool.map(check, todo)):
             f.write(json.dumps(rec) + "\n")
             if i % 500 == 0:
