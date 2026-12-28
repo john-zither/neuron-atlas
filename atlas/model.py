@@ -1,0 +1,84 @@
+"""Model loading, answer scoring, and access to MLP neurons.
+
+A "neuron" here is one channel of the MLP hidden layer: the input to
+`mlp.down_proj`, i.e. act(gate(x)) * up(x). OLMo-2-1B has 16 layers x 8192
+such channels = 131,072 neurons. Each neuron's only effect on the model is
+through its column of down_proj, which makes it a clean unit to ablate.
+"""
+from __future__ import annotations
+
+import contextlib
+
+import torch
+from transformers import AutoModelForCausalLM, AutoTokenizer
+
+from .data import LETTERS
+
+MODEL_ID = "allenai/OLMo-2-0425-1B"
+
+
+def load(dtype=torch.float16, device="cuda"):
+    tok = AutoTokenizer.from_pretrained(MODEL_ID)
+    tok.padding_side = "left"
+    if tok.pad_token is None:
+        tok.pad_token = tok.eos_token
+    model = AutoModelForCausalLM.from_pretrained(MODEL_ID, dtype=dtype).to(device).eval()
+    for p in model.parameters():
+        p.requires_grad_(False)
+    return tok, model
+
+
+def letter_ids(tok) -> list[int]:
+    ids = [tok.encode(" " + L, add_special_tokens=False) for L in LETTERS]
+    assert all(len(i) == 1 for i in ids), ids
+    return [i[0] for i in ids]
+
+
+def mlp_layers(model):
+    return [layer.mlp.down_proj for layer in model.model.layers]
+
+
+def n_neurons(model) -> tuple[int, int]:
+    d = mlp_layers(model)[0]
+    return len(mlp_layers(model)), d.in_features
+
+
+@torch.no_grad()
+def option_logits(tok, model, prompts: list[str], batch_size: int = 8) -> torch.Tensor:
+    """Logits of ' A'..' D' at the last position, shape [n, 4], float32 on CPU."""
+    ids = letter_ids(tok)
+    out = []
+    for i in range(0, len(prompts), batch_size):
+        enc = tok(prompts[i : i + batch_size], return_tensors="pt", padding=True).to(model.device)
+        logits = model(**enc, logits_to_keep=1).logits[:, -1, :]
+        out.append(logits[:, ids].float().cpu())
+    return torch.cat(out)
+
+
+@contextlib.contextmanager
+def keep_only(model, keep: torch.Tensor | None, mean: torch.Tensor):
+    """Mean-ablate every MLP neuron not in `keep`.
+
+    keep: bool [layers, width] (True = neuron stays live), or None for no-op.
+    mean: [layers, width] per-neuron mean activation, the value an ablated
+          neuron is pinned to. Mean (not zero) ablation keeps the residual
+          stream on-distribution, so a pruned model fails because it lost
+          information, not because it got an input it has never seen.
+    """
+    if keep is None:
+        yield
+        return
+    handles = []
+    for li, proj in enumerate(mlp_layers(model)):
+        k = keep[li].to(proj.weight.device, proj.weight.dtype)
+        m = (mean[li].to(proj.weight.device, proj.weight.dtype)) * (1 - k)
+
+        def hook(mod, args, k=k, m=m):
+            return (args[0] * k + m,)
+
+        handles.append(proj.register_forward_pre_hook(hook))
+    try:
+        yield
+    finally:
+        for h in handles:
+            h.remove()
