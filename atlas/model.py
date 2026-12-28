@@ -7,6 +7,7 @@ through its column of down_proj, which makes it a clean unit to ablate.
 """
 from __future__ import annotations
 
+import time
 import contextlib
 
 import torch
@@ -44,15 +45,24 @@ def n_neurons(model) -> tuple[int, int]:
 
 
 @torch.no_grad()
-def option_logits(tok, model, prompts: list[str], batch_size: int = 8) -> torch.Tensor:
+def option_logits(tok, model, prompts: list[str], batch_size: int = 8, verbose: bool = False) -> torch.Tensor:
     """Logits of ' A'..' D' at the last position, shape [n, 4], float32 on CPU."""
     ids = letter_ids(tok)
-    out = []
-    for i in range(0, len(prompts), batch_size):
-        enc = tok(prompts[i : i + batch_size], return_tensors="pt", padding=True).to(model.device)
-        logits = model(**enc, logits_to_keep=1).logits[:, -1, :]
-        out.append(logits[:, ids].float().cpu())
-    return torch.cat(out)
+    # Sort by length so each batch pads to similar lengths; unsorted batches
+    # pad short prompts to the longest one and ran ~10x slower on the 2060.
+    lens = [len(p) for p in prompts]
+    order = sorted(range(len(prompts)), key=lens.__getitem__)
+    out = torch.empty(len(prompts), 4)
+    t0 = time.time()
+    with torch.inference_mode():
+        for b, i in enumerate(range(0, len(prompts), batch_size)):
+            sel = order[i : i + batch_size]
+            enc = tok([prompts[j] for j in sel], return_tensors="pt", padding=True).to(model.device)
+            logits = model(**enc, logits_to_keep=1).logits[:, -1, :]
+            out[sel] = logits[:, ids].float().cpu()
+            if verbose and b % 500 == 0:
+                print(f"  {i}/{len(prompts)} prompts, {time.time()-t0:.0f}s", flush=True)
+    return out
 
 
 def content_logits(tok, model, qs, prompt_fn, batch_size: int = 8) -> torch.Tensor:
@@ -60,7 +70,7 @@ def content_logits(tok, model, qs, prompt_fn, batch_size: int = 8) -> torch.Tens
     per option *content*. Returns [n, 4, 4] (rotation, content index).
     The model's letter-free answer is argmax of .mean(1)."""
     prompts = [prompt_fn(q.rotated(r)) for q in qs for r in range(4)]
-    L = option_logits(tok, model, prompts, batch_size).view(len(qs), 4, 4)  # [q, r, letter]
+    L = option_logits(tok, model, prompts, batch_size, verbose=len(prompts) > 2000).view(len(qs), 4, 4)  # [q, r, letter]
     # content i sits at letter (i + r) % 4 in rotation r
     idx = torch.tensor([[(i + r) % 4 for i in range(4)] for r in range(4)])
     return torch.gather(L, 2, idx.expand(len(qs), 4, 4))
