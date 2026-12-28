@@ -1,0 +1,149 @@
+"""Reduce the network to one cluster's neurons and see what it can still do.
+
+For a neuron budget N, every MLP neuron outside the kept set is pinned to
+its mean activation (attention is untouched). Kept sets:
+
+  cluster c : the N neurons with the highest mean attribution over the
+              *build* questions of cluster c
+  global    : the N neurons with the highest mean attribution over all
+              build questions (the strong baseline: are cluster sets
+              special, or just "important neurons"?)
+  random    : N neurons drawn uniformly
+
+Each reduced model answers a sample of *held-out* questions from every
+cluster. Held-out questions never influenced clustering or neuron choice.
+Two scores per cell:
+  accuracy  - right answers (chance 25%)
+  agreement - same answer as the full model (what the neurons were chosen
+              to preserve)
+
+The claim "different parts of the network serve different questions"
+predicts: cluster c's set beats the global set on cluster c's questions
+(diagonal) and loses to it elsewhere (off-diagonal).
+
+    python -m atlas.prune sweep            # global/random sets at several N
+    python -m atlas.prune matrix N         # full cluster x cluster matrix at budget N
+"""
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+import torch
+
+from . import model as M
+from .attribute import MEANS
+from .cluster import OUT as CLUSTERS
+from .features import N_ALL, _rows, attr_memmap, table
+from .prompting import prompt
+
+PER_CLUSTER = 120
+RUNS = Path("runs")
+
+
+def load_clusters():
+    c = np.load(CLUSTERS)
+    return c["qid"], c["label"], int(c["k"]), c["build"]
+
+
+def rankings(qid, label, k, isb):
+    """Mean normalised attribution per neuron: one row per cluster, plus global."""
+    path = Path(f"data/rankings_k{k}.npy")
+    if path.exists():
+        return np.load(path)
+    mm = attr_memmap()
+    sums = np.zeros((k + 1, N_ALL), np.float64)
+    counts = np.zeros(k + 1)
+    bq, bl = qid[isb], label[isb]
+    lab = dict(zip(bq, bl))
+    for sl, x in _rows(mm, bq):
+        for c in range(k):
+            sel = [i for i, q in enumerate(sl) if lab[q] == c]
+            sums[c] += x[sel].sum(0)
+            counts[c] += len(sel)
+        sums[k] += x.sum(0)
+        counts[k] += len(sl)
+    r = (sums / counts[:, None]).astype(np.float32)
+    np.save(path, r)
+    return r
+
+
+def heldout_sample(qid, label, k, isb):
+    rng = np.random.default_rng(0)
+    out = {}
+    for c in range(k):
+        pool = qid[(~isb) & (label == c)]
+        out[c] = np.sort(rng.choice(pool, min(PER_CLUSTER, len(pool)), replace=False))
+    return out
+
+
+def keep_mask(order: np.ndarray, n: int) -> torch.Tensor:
+    m = torch.zeros(N_ALL)
+    m[torch.from_numpy(order[:n].copy())] = 1
+    return m.view(16, 8192)
+
+
+class Evaluator:
+    def __init__(self):
+        self.tok, self.model = M.load()
+        self.mu = torch.load(MEANS)
+        self.t = table()
+
+    def score(self, keep, qids):
+        qs = [self.t["qs"][q] for q in qids]
+        with M.keep_only(self.model, keep, self.mu):
+            # same letter-free answer rule as the full model: 4 rotations, mean per content
+            pred = M.content_logits(self.tok, self.model, qs, prompt, 8).mean(1).argmax(1).numpy()
+        acc = float((pred == self.t["answer"][qids]).mean())
+        agree = float((pred == self.t["pred"][qids]).mean())
+        return acc, agree
+
+
+def sweep(fracs=(0.005, 0.01, 0.02, 0.05, 0.1, 0.2, 0.4)):
+    qid, label, k, isb = load_clusters()
+    R = rankings(qid, label, k, isb)
+    sample = np.concatenate(list(heldout_sample(qid, label, k, isb).values()))
+    ev = Evaluator()
+    rng = np.random.default_rng(1)
+    rows = [{"set": "full", "n": N_ALL, "acc_agree": ev.score(None, sample)}]
+    print(rows[-1], flush=True)
+    for f in fracs:
+        n = int(f * N_ALL)
+        for name, order in [("global", np.argsort(-R[k])), ("random", rng.permutation(N_ALL))]:
+            rows.append({"set": name, "n": n, "frac": f, "acc_agree": ev.score(keep_mask(order, n), sample)})
+            print(rows[-1], flush=True)
+    (RUNS / f"sweep_k{k}.json").write_text(json.dumps(rows, indent=1))
+
+
+def matrix(n):
+    qid, label, k, isb = load_clusters()
+    R = rankings(qid, label, k, isb)
+    samples = heldout_sample(qid, label, k, isb)
+    ev = Evaluator()
+    rng = np.random.default_rng(1)
+    sets = {f"c{c}": np.argsort(-R[c]) for c in range(k)}
+    sets["global"] = np.argsort(-R[k])
+    sets["random"] = rng.permutation(N_ALL)
+    sets["full"] = None
+    res = {}
+    for name, order in sets.items():
+        keep = None if order is None else keep_mask(order, n)
+        res[name] = {c: ev.score(keep, samples[c]) for c in range(k)}
+        print(name, {c: f"{a:.2f}/{g:.2f}" for c, (a, g) in res[name].items()}, flush=True)
+    overlap = {
+        f"c{a}-c{b}": len(set(sets[f"c{a}"][:n]) & set(sets[f"c{b}"][:n])) / n
+        for a in range(k) for b in range(a + 1, k)
+    }
+    overlap.update({f"c{a}-global": len(set(sets[f"c{a}"][:n]) & set(sets["global"][:n])) / n for a in range(k)})
+    out = {"n": n, "k": k, "per_cluster": PER_CLUSTER, "scores": res, "overlap": overlap}
+    (RUNS / f"matrix_k{k}_n{n}.json").write_text(json.dumps(out, indent=1))
+
+
+if __name__ == "__main__":
+    RUNS.mkdir(exist_ok=True)
+    if sys.argv[1] == "sweep":
+        sweep()
+    else:
+        matrix(int(sys.argv[2]))
