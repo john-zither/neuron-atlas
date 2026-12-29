@@ -50,9 +50,17 @@ def load_clusters():
     return c["qid"], c["label"], int(c["k"]), c["build"]
 
 
-def rankings(qid, label, k, isb):
-    """Mean normalised attribution per neuron: one row per cluster, plus global."""
-    path = DATA / f"rankings_k{k}.npy"
+def rankings(qid, label, k, isb, kind="signed"):
+    """Per-neuron score, one row per cluster plus global (last row).
+
+    kind="signed": mean normalised attribution. Flawed for choosing what to
+      keep: heavily used neurons that on average push *against* the chosen
+      answer rank last and are removed first, and removing them breaks the
+      model (at 80% kept, signed sets sat at chance while random 80% kept
+      50% accuracy on cluster 2).
+    kind="abs": mean |normalised attribution|, i.e. how much the neuron is
+      involved at all, in either direction."""
+    path = DATA / (f"rankings_k{k}.npy" if kind == "signed" else f"rankings_{kind}_k{k}.npy")
     if path.exists():
         return np.load(path)
     mm = attr_memmap()
@@ -61,6 +69,8 @@ def rankings(qid, label, k, isb):
     bq, bl = qid[isb], label[isb]
     lab = dict(zip(bq, bl))
     for sl, x in _rows(mm, bq):
+        if kind == "abs":
+            x = np.abs(x)
         for c in range(k):
             sel = [i for i, q in enumerate(sl) if lab[q] == c]
             sums[c] += x[sel].sum(0)
@@ -143,12 +153,12 @@ def matrix(n):
     (RUNS / f"matrix_k{k}_n{n}.json").write_text(json.dumps(out, indent=1))
 
 
-def pair(clusters, fracs=(0.01, 0.02, 0.05, 0.1, 0.2), per=300):
+def pair(clusters, fracs=(0.01, 0.02, 0.05, 0.1, 0.2), per=300, kind="signed"):
     """Cluster sets for the chosen clusters only, plus global and random,
     each scored on every chosen cluster's held-out questions, at several
     budgets. Cheaper than sweep + matrix over all k clusters."""
     qid, label, k, isb = load_clusters()
-    R = rankings(qid, label, k, isb)
+    R = rankings(qid, label, k, isb, kind)
     samples = heldout_sample(qid, label, k, isb, clusters, per)
     ev = Evaluator()
     rng = np.random.default_rng(1)
@@ -175,7 +185,7 @@ def pair(clusters, fracs=(0.01, 0.02, 0.05, 0.1, 0.2), per=300):
         print(rows[-1], flush=True)
     tag = "_".join(map(str, clusters))
     ftag = "-".join(f"{f:g}" for f in fracs)
-    (RUNS / f"pair_k{k}_c{tag}_f{ftag}.json").write_text(json.dumps(rows, indent=1))
+    (RUNS / f"pair_{kind}_k{k}_c{tag}_f{ftag}.json").write_text(json.dumps(rows, indent=1))
 
 
 if __name__ == "__main__":
@@ -183,10 +193,12 @@ if __name__ == "__main__":
     if sys.argv[1] == "sweep":
         sweep()
     elif sys.argv[1] == "pair":
-        # python -m atlas.prune pair 1 2 [0.4,0.6,0.8]
+        # python -m atlas.prune pair 1 2 [0.4,0.6,0.8] [abs]
         args = sys.argv[2:]
+        kind = "abs" if "abs" in args else "signed"
         fr = [a for a in args if "." in a]
-        cl = [int(a) for a in args if "." not in a]
-        pair(cl, tuple(float(f) for f in fr[0].split(","))) if fr else pair(cl)
+        cl = [int(a) for a in args if a.isdigit()]
+        kw = {"fracs": tuple(float(f) for f in fr[0].split(","))} if fr else {}
+        pair(cl, kind=kind, **kw)
     else:
         matrix(int(sys.argv[2]))
