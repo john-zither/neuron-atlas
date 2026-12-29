@@ -253,5 +253,97 @@ def ablate():
     ABLATE.write_text(json.dumps(res))
 
 
+def report():
+    """Markdown report for the current model -> runs/<model>/battery.md"""
+    from sklearn.cluster import KMeans
+    from sklearn.decomposition import PCA
+    from sklearn.metrics import adjusted_mutual_info_score as ami
+
+    items = load_items()
+    n = len(items)
+    task = np.array([it.task for it in items])
+    build = np.array([it.split == "build" for it in items])
+    sc = np.load(SCORES)
+    I, H = importance(items)
+    N = I.shape[1]
+    out = [f"# Task battery: {NAME}\n\n{n} items, {N} MLP neurons\n"]
+
+    out.append("\n## How well the model does each task (all items)\n\n| task | mean target log-prob | target tokens right |\n|---|---|---|\n")
+    for t in TASKS:
+        m = task == t
+        out.append(f"| {t} | {sc['lp'][m].mean():.2f} | {sc['acc'][m].mean():.0%} |\n")
+
+    k1 = int(0.01 * N)
+    tops = [set(np.argsort(-I[t])[:k1]) for t in range(len(TASKS))]
+    halves = [[set(np.argsort(-H[h, t])[:k1]) for t in range(len(TASKS))] for h in range(2)]
+    out.append(f"\n## Overlap of each task's top 1% neurons ({k1}), share of neurons in common\n\n"
+               "Diagonal: two random halves of the same task's build items (noise ceiling).\n\n")
+    out.append("| | " + " | ".join(TASKS) + " |\n|---|" + "---|" * len(TASKS) + "\n")
+    for a in range(len(TASKS)):
+        cells = []
+        for b in range(len(TASKS)):
+            x, y = (halves[0][a], halves[1][a]) if a == b else (tops[a], tops[b])
+            cells.append(f"{len(x & y) / k1:.2f}")
+        out.append(f"| {TASKS[a]} | " + " | ".join(cells) + " |\n")
+
+    # unsupervised: do items cluster by task without being told?
+    mm = np.memmap(ATTR, dtype=np.float16, mode="r").reshape(n, -1)
+    score = I.mean(0)
+    keep = np.sort(np.argsort(-score)[:20000])
+    X = np.concatenate([mm[s : s + 256][:, keep].astype(np.float32) for s in range(0, n, 256)])
+    # Per-neuron scaling matters: ~10 neurons in layers 12-14 hold ~40% of
+    # every item's attribution energy, whatever the task, and swamp PCA.
+    # L2-per-item only: AMI with task 0.01. log|attr| z-scored per neuron:
+    # 0.53 (signed z-scored 0.49, |attr| z-scored 0.49) on OLMo.
+    X = np.log1p(np.abs(X) / np.median(np.abs(X[build]), 0).clip(1e-8))
+    X = (X - X[build].mean(0)) / (X[build].std(0) + 1e-6)
+    Z = PCA(64, random_state=0).fit(X[build]).transform(X)
+    Z /= np.linalg.norm(Z, axis=1, keepdims=True)
+    lab = KMeans(len(TASKS), n_init=10, random_state=0).fit_predict(Z)
+    out.append(f"\n## Unsupervised clusters (k={len(TASKS)}) vs task\n\nAMI with task: **{ami(task, lab):.2f}** "
+               "(1 = clusters are exactly the tasks, 0 = unrelated)\n\n")
+    out.append("| cluster | " + " | ".join(TASKS) + " |\n|---|" + "---|" * len(TASKS) + "\n")
+    for c in range(len(TASKS)):
+        out.append(f"| {c} | " + " | ".join(str(int(((lab == c) & (task == t)).sum())) for t in TASKS) + " |\n")
+
+    if ABLATE.exists():
+        ab = json.loads(ABLATE.read_text())
+        held = ab["heldout_ids"]
+        ht = np.array([items[i].task for i in held])
+        for k in KS:
+            rand = [r for r in ab["runs"] if r["kind"] == "random" and r["k"] == k]
+            rd = np.mean([np.array(r["delta"]) for r in rand], 0)
+            for kind in ("specific", "important"):
+                out.append(f"\n## Ablate each task's {kind} {k:.2%} of neurons: change in held-out log-prob\n\n"
+                           "Rows: the task whose neurons were removed. Columns: the task scored. "
+                           "Mean change per item (more negative = more damage); random sets of the same size in the last row.\n\n")
+                out.append("| removed \\ scored | " + " | ".join(TASKS) + " | own vs others |\n|---|" + "---|" * (len(TASKS) + 1) + "\n")
+                for r in [r for r in ab["runs"] if r["kind"] == kind and r["k"] == k]:
+                    d = np.array(r["delta"])
+                    per = [d[ht == t].mean() for t in TASKS]
+                    own = per[TASKS.index(r["task"])]
+                    oth = np.mean([p for t, p in zip(TASKS, per) if t != r["task"]])
+                    out.append(f"| {r['task']} | " + " | ".join(f"{p:+.2f}" for p in per) + f" | {own:+.2f} vs {oth:+.2f} |\n")
+                out.append("| random | " + " | ".join(f"{rd[ht == t].mean():+.2f}" for t in TASKS) + " | |\n")
+
+    L = M_layers(N)
+    specific = np.stack([I[t] - np.delete(I, t, 0).mean(0) for t in range(len(TASKS))])
+    out.append(f"\n## Where each task's specific top 1% neurons sit (share per layer, {L} layers)\n\n")
+    for t, name in enumerate(TASKS):
+        lay = np.argsort(-specific[t])[:k1] // (N // L)
+        h = np.bincount(lay, minlength=L) / k1
+        out.append(f"- {name}: " + " ".join(f"{x:.2f}" for x in h) + "\n")
+
+    RUNS.mkdir(parents=True, exist_ok=True)
+    (RUNS / "battery.md").write_text("".join(out))
+    print("".join(out))
+
+
+def M_layers(N):
+    from .config import MODEL_ID
+    from transformers import AutoConfig
+    return AutoConfig.from_pretrained(MODEL_ID).num_hidden_layers
+
+
 if __name__ == "__main__":
-    {"run": run, "ablate": ablate}[sys.argv[1]]()
+    {"run": run, "ablate": ablate, "report": report}[sys.argv[1]]()
