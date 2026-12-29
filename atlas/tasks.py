@@ -38,6 +38,7 @@ ATTR = DATA / "bat_attr.f16"
 DONE = DATA / "bat_done.npy"
 SCORES = DATA / "bat_scores.npz"
 ABLATE = DATA / "bat_ablate.json"
+CRITICAL = DATA / "bat_critical.json"
 KS = (0.0025, 0.01)  # fraction of all MLP neurons ablated
 SCALE = 256.0        # fp16 backward loss scale
 
@@ -62,6 +63,41 @@ def encode(tok, items, device):
     return enc.to(device), nt
 
 
+def body_mask(enc):
+    """Real tokens except each item's first one, [B, T, 1] float. The first
+    token is an attention sink: in Qwen2.5 a handful of layer 1-2 neurons
+    fire at ~1000x their usual size there, so averages over all tokens are
+    dominated by it, and pinning those neurons to such an average at every
+    position wrecks the model (-6.5 log-prob on every task, from one neuron).
+    Means, attribution and ablation therefore all skip the first token."""
+    m = enc.attention_mask.clone()
+    m[torch.arange(m.shape[0]), m.argmax(1)] = 0  # left padding: argmax = first real token
+    return m[..., None].float()
+
+
+class Ablation:
+    """Mean-ablate neurons not in keep [L, W], leaving each item's first
+    token untouched (see body_mask). Set .mask before every forward."""
+
+    def __init__(self, model, keep, mu):
+        self.mask = None
+        self.hs = []
+        for li, proj in enumerate(M.mlp_layers(model)):
+            k = keep[li].to(proj.weight.device, proj.weight.dtype)
+            m = mu[li].to(proj.weight.device, proj.weight.dtype)
+
+            def hook(mod, args, k=k, m=m):
+                x = args[0]
+                b = self.mask.to(x.dtype)  # 1 = ablate here
+                return (x * (1 - b) + (x * k + m * (1 - k)) * b,)
+
+            self.hs.append(proj.register_forward_pre_hook(hook))
+
+    def remove(self):
+        for h in self.hs:
+            h.remove()
+
+
 def item_scores(logits, enc, nt):
     """Mean target log-prob per item. logits: [B, T+1, V] for the last T+1 positions."""
     ids = enc.input_ids
@@ -74,7 +110,7 @@ def item_scores(logits, enc, nt):
 
 
 @torch.no_grad()
-def score(tok, model, items, bs=8):
+def score(tok, model, items, bs=8, ablation: "Ablation | None" = None):
     """(mean target log-prob, fraction of target tokens that are the argmax) per item."""
     order = sorted(range(len(items)), key=lambda i: len(items[i].context + items[i].target))
     lp = np.zeros(len(items), np.float32)
@@ -82,6 +118,8 @@ def score(tok, model, items, bs=8):
     for s in range(0, len(order), bs):
         sel = order[s : s + bs]
         enc, nt = encode(tok, [items[i] for i in sel], model.device)
+        if ablation is not None:
+            ablation.mask = body_mask(enc)
         logits = model(**enc, logits_to_keep=max(nt) + 1).logits
         lp[sel] = item_scores(logits, enc, nt).cpu().numpy()
         for j, (b, n) in enumerate(zip(sel, nt)):
@@ -106,8 +144,8 @@ def means(tok, model, items):
     build = [it for it in items if it.split == "build"]
     for s in range(0, len(build), 8):
         enc, _ = encode(tok, build[s : s + 8], model.device)
-        holder["m"] = enc.attention_mask[..., None].double()
-        count += int(enc.attention_mask.sum())
+        holder["m"] = body_mask(enc).double()
+        count += int(holder["m"].sum())
         model(**enc, logits_to_keep=1)
     for h in hs:
         h.remove()
@@ -130,7 +168,7 @@ def attribute(tok, model, items, mu, scale=SCALE):
         logits = model(**enc, logits_to_keep=max(nt) + 1).logits
         s = item_scores(logits, enc, nt)
         (s.sum() * scale).backward()
-        mask = enc.attention_mask[..., None].float()
+        mask = body_mask(enc)
         attr = torch.cat([((a.detach().float() - mu[li]) * (a.grad.float() / scale) * mask).sum(1)
                           for li, a in enumerate(acts)], 1)
     finally:
@@ -138,6 +176,51 @@ def attribute(tok, model, items, mu, scale=SCALE):
         for h in hs:
             h.remove()
     return attr.cpu(), s.detach().cpu()
+
+
+@torch.no_grad()
+def critical(tok, model, items, mu, n_cand=64, threshold=-0.5):
+    """Neurons whose removal *alone* breaks the model. Even with the first
+    token left alone, one Qwen2.5 neuron (layer 1, #5601) costs -4.4
+    log-prob on every task when mean-ablated. Any set containing such a
+    neuron fails everywhere, which says nothing about task specificity, so
+    they are excluded from every ablation set (random ones too) and listed.
+    Candidates: the n_cand neurons with the largest peak |activation| on
+    build items; each is ablated alone on every 4th held-out item."""
+    L, W = M.n_neurons(model)
+    peak = torch.zeros(L, W, device=model.device)
+
+    def mk(li):
+        def hook(mod, args):
+            peak[li] = torch.maximum(peak[li], args[0].abs().amax((0, 1)).float())
+        return hook
+
+    hs = [p.register_forward_pre_hook(mk(i)) for i, p in enumerate(M.mlp_layers(model))]
+    build = [it for it in items if it.split == "build"][::4]
+    for s in range(0, len(build), 8):
+        enc, _ = encode(tok, build[s : s + 8], model.device)
+        model(**enc, logits_to_keep=1)
+    for h in hs:
+        h.remove()
+    cand = torch.argsort(peak.flatten().cpu(), descending=True)[:n_cand].tolist()
+    held = [it for it in items if it.split == "heldout"][::4]
+    base, _ = score(tok, model, held)
+    out = []
+    for c in cand:
+        keep = torch.ones(L * W)
+        keep[c] = 0
+        ab = Ablation(model, keep.view(L, W), mu)
+        try:
+            lp, _ = score(tok, model, held, ablation=ab)
+        finally:
+            ab.remove()
+        d = float(np.mean(lp - base))
+        out.append({"neuron": c, "layer": c // W, "index": c % W, "peak": float(peak.flatten()[c]), "delta": d})
+        if d < threshold:
+            print(f"critical: layer {c // W} neuron {c % W}  solo ablation {d:+.2f}", flush=True)
+    crit = [o["neuron"] for o in out if o["delta"] < threshold]
+    CRITICAL.write_text(json.dumps({"threshold": threshold, "critical": crit, "screened": out}, indent=1))
+    return crit
 
 
 def run():
@@ -228,15 +311,23 @@ def ablate():
     held = [i for i, it in enumerate(items) if it.split == "heldout"]
     hitems = [items[i] for i in held]
     base = np.load(SCORES)["lp"][held]
+    crit = critical(tok, model, items, mu) if not CRITICAL.exists() else json.loads(CRITICAL.read_text())["critical"]
     specific = np.stack([I[t] - np.delete(I, t, 0).mean(0) for t in range(len(TASKS))])
+    I = I.copy()
+    I[:, crit] = -np.inf
+    specific[:, crit] = -np.inf
+    allowed = np.setdiff1d(np.arange(N), crit)
     rng = np.random.default_rng(0)
-    res = {"model": NAME, "neurons": N, "heldout_ids": held, "runs": []}
+    res = {"model": NAME, "neurons": N, "critical": crit, "heldout_ids": held, "runs": []}
 
     def go(kind, t, k, ablated):
         keep = torch.ones(N)
         keep[torch.from_numpy(ablated)] = 0
-        with M.keep_only(model, keep.view(L, W), mu):
-            lp, _ = score(tok, model, hitems)
+        ab = Ablation(model, keep.view(L, W), mu)
+        try:
+            lp, _ = score(tok, model, hitems, ablation=ab)
+        finally:
+            ab.remove()
         d = lp - base
         row = {"kind": kind, "task": t, "k": k, "n": len(ablated), "delta": d.tolist()}
         res["runs"].append(row)
@@ -249,7 +340,7 @@ def ablate():
             go("important", name, k, np.argsort(-I[t])[:n])
             go("specific", name, k, np.argsort(-specific[t])[:n])
         for r in range(3):
-            go("random", f"r{r}", k, rng.choice(N, n, replace=False))
+            go("random", f"r{r}", k, rng.choice(allowed, n, replace=False))
     ABLATE.write_text(json.dumps(res))
 
 
@@ -308,6 +399,9 @@ def report():
 
     if ABLATE.exists():
         ab = json.loads(ABLATE.read_text())
+        W_ = N // M_layers(N)
+        out.append(f"\n## Critical neurons (removal alone breaks the model; excluded from all ablation sets)\n\n"
+                   + (", ".join(f"layer {c // W_} #{c % W_}" for c in ab.get("critical", [])) or "none") + "\n")
         held = ab["heldout_ids"]
         ht = np.array([items[i].task for i in held])
         for k in KS:
