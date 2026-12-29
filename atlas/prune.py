@@ -23,6 +23,7 @@ predicts: cluster c's set beats the global set on cluster c's questions
 
     python -m atlas.prune sweep            # global/random sets at several N
     python -m atlas.prune matrix N         # full cluster x cluster matrix at budget N
+    python -m atlas.prune pair 1 2         # chosen clusters only, at several budgets
 """
 from __future__ import annotations
 
@@ -40,6 +41,7 @@ from .features import _rows, attr_memmap, n_all, table
 from .prompting import prompt
 
 PER_CLUSTER = 120
+MLP_WIDTH = 8192  # OLMo-2-1B; the pruning test runs on OLMo only
 from .config import DATA, RUNS  # noqa: E402
 
 
@@ -70,19 +72,19 @@ def rankings(qid, label, k, isb):
     return r
 
 
-def heldout_sample(qid, label, k, isb):
+def heldout_sample(qid, label, k, isb, clusters=None, per=PER_CLUSTER):
     rng = np.random.default_rng(0)
     out = {}
-    for c in range(k):
+    for c in (range(k) if clusters is None else clusters):
         pool = qid[(~isb) & (label == c)]
-        out[c] = np.sort(rng.choice(pool, min(PER_CLUSTER, len(pool)), replace=False))
+        out[c] = np.sort(rng.choice(pool, min(per, len(pool)), replace=False))
     return out
 
 
 def keep_mask(order: np.ndarray, n: int) -> torch.Tensor:
     m = torch.zeros(n_all())
     m[torch.from_numpy(order[:n].copy())] = 1
-    return m.view(16, 8192)
+    return m.view(-1, MLP_WIDTH)
 
 
 class Evaluator:
@@ -141,9 +143,45 @@ def matrix(n):
     (RUNS / f"matrix_k{k}_n{n}.json").write_text(json.dumps(out, indent=1))
 
 
+def pair(clusters, fracs=(0.01, 0.02, 0.05, 0.1, 0.2), per=300):
+    """Cluster sets for the chosen clusters only, plus global and random,
+    each scored on every chosen cluster's held-out questions, at several
+    budgets. Cheaper than sweep + matrix over all k clusters."""
+    qid, label, k, isb = load_clusters()
+    R = rankings(qid, label, k, isb)
+    samples = heldout_sample(qid, label, k, isb, clusters, per)
+    ev = Evaluator()
+    rng = np.random.default_rng(1)
+    rand = rng.permutation(n_all())
+    rows = []
+
+    def run(name, n, keep):
+        for c, qs in samples.items():
+            acc, agree = ev.score(keep, qs)
+            rows.append({"set": name, "n": n, "on": int(c), "acc": acc, "agree": agree, "n_q": len(qs)})
+            print(rows[-1], flush=True)
+
+    run("full", n_all(), None)
+    for f in fracs:
+        n = int(f * n_all())
+        sets = {f"c{c}": np.argsort(-R[c]) for c in clusters}
+        sets["global"] = np.argsort(-R[k])
+        sets["random"] = rand
+        for name, order in sets.items():
+            run(name, n, keep_mask(order, n))
+        a, b = clusters[:2]
+        ov = len(set(sets[f"c{a}"][:n]) & set(sets[f"c{b}"][:n])) / n
+        rows.append({"set": "overlap", "n": n, "pair": [int(a), int(b)], "frac_shared": ov})
+        print(rows[-1], flush=True)
+    tag = "_".join(map(str, clusters))
+    (RUNS / f"pair_k{k}_c{tag}.json").write_text(json.dumps(rows, indent=1))
+
+
 if __name__ == "__main__":
     RUNS.mkdir(exist_ok=True)
     if sys.argv[1] == "sweep":
         sweep()
+    elif sys.argv[1] == "pair":
+        pair([int(c) for c in sys.argv[2:]])
     else:
         matrix(int(sys.argv[2]))
