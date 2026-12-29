@@ -174,7 +174,8 @@ def pair(clusters, fracs=(0.01, 0.02, 0.05, 0.1, 0.2), per=300):
         rows.append({"set": "overlap", "n": n, "pair": [int(a), int(b)], "frac_shared": ov})
         print(rows[-1], flush=True)
     tag = "_".join(map(str, clusters))
-    (RUNS / f"pair_k{k}_c{tag}.json").write_text(json.dumps(rows, indent=1))
+    ftag = "-".join(f"{f:g}" for f in fracs)
+    (RUNS / f"pair_k{k}_c{tag}_f{ftag}.json").write_text(json.dumps(rows, indent=1))
 
 
 if __name__ == "__main__":
@@ -182,6 +183,10 @@ if __name__ == "__main__":
     if sys.argv[1] == "sweep":
         sweep()
     elif sys.argv[1] == "pair":
-        pair([int(c) for c in sys.argv[2:]])
+        # python -m atlas.prune pair 1 2 [0.4,0.6,0.8]
+        args = sys.argv[2:]
+        fr = [a for a in args if "." in a]
+        cl = [int(a) for a in args if "." not in a]
+        pair(cl, tuple(float(f) for f in fr[0].split(","))) if fr else pair(cl)
     else:
         matrix(int(sys.argv[2]))
