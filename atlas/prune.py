@@ -188,6 +188,53 @@ def pair(clusters, fracs=(0.01, 0.02, 0.05, 0.1, 0.2), per=300, kind="signed"):
     (RUNS / f"pair_{kind}_k{k}_c{tag}_f{ftag}.json").write_text(json.dumps(rows, indent=1))
 
 
+def remove(frac=0.01, per=150, n_random=3):
+    """The battery's test on MMLU clusters: remove (mean-ablate) each
+    cluster's most *specific* neurons and score every cluster's held-out
+    questions. specific_c = abs_rank_c - mean(abs_rank_others), the same
+    contrast that separated tasks in the battery. Keep-only budgets are
+    dominated by the shared core (cluster sets overlapped 87-99%), so they
+    cannot show specialisation; removing a small specific set can.
+
+    Reports accuracy, agreement with the full model, and the mean log-prob
+    (softmax over the 4 contents) of the full model's own answer: the last
+    is a graded drop, far less noisy than agreement on 150 questions."""
+    qid, label, k, isb = load_clusters()
+    R = rankings(qid, label, k, isb, "abs").astype(np.float64)
+    samples = heldout_sample(qid, label, k, isb, None, per)
+    ev = Evaluator()
+    n = int(frac * n_all())
+    sets = {}
+    for c in range(k):
+        others = np.delete(R[:k], c, 0).mean(0)
+        sets[f"spec{c}"] = np.argsort(-(R[c] - others))[:n]
+    sets["important"] = np.argsort(-R[k])[:n]
+    rng = np.random.default_rng(2)
+    for i in range(n_random):
+        sets[f"random{i}"] = rng.choice(n_all(), n, replace=False)
+    rows = []
+
+    def run(name, keep):
+        for c, qs in samples.items():
+            qs_ = [ev.t["qs"][q] for q in qs]
+            with M.keep_only(ev.model, keep, ev.mu):
+                L = M.content_logits(ev.tok, ev.model, qs_, prompt, 8).float().mean(1)
+            pred = L.argmax(1).numpy()
+            ref = ev.t["pred"][qs]
+            lp = torch.log_softmax(L, 1)[torch.arange(len(qs)), torch.from_numpy(ref).long()]
+            rows.append({"set": name, "on": int(c), "n_q": len(qs),
+                         "acc": float((pred == ev.t["answer"][qs]).mean()),
+                         "agree": float((pred == ref).mean()), "logp": float(lp.mean())})
+            print(rows[-1], flush=True)
+
+    run("full", None)
+    for name, idx in sets.items():
+        keep = torch.ones(n_all())
+        keep[torch.from_numpy(idx.copy())] = 0
+        run(name, keep.view(-1, MLP_WIDTH))
+    (RUNS / f"remove_k{k}_f{frac:g}.json").write_text(json.dumps({"n": n, "rows": rows}, indent=1))
+
+
 if __name__ == "__main__":
     RUNS.mkdir(exist_ok=True)
     if sys.argv[1] == "sweep":
@@ -200,5 +247,8 @@ if __name__ == "__main__":
         cl = [int(a) for a in args if a.isdigit()]
         kw = {"fracs": tuple(float(f) for f in fr[0].split(","))} if fr else {}
         pair(cl, kind=kind, **kw)
+    elif sys.argv[1] == "remove":
+        # python -m atlas.prune remove [0.01]
+        remove(float(sys.argv[2]) if len(sys.argv) > 2 else 0.01)
     else:
         matrix(int(sys.argv[2]))
