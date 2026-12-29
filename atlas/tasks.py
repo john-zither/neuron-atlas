@@ -116,7 +116,7 @@ def means(tok, model, items):
     print(f"means over {count} tokens of {len(build)} build items", flush=True)
 
 
-def attribute(tok, model, items, mu):
+def attribute(tok, model, items, mu, scale=SCALE):
     enc, nt = encode(tok, items, model.device)
     acts = []
 
@@ -129,9 +129,9 @@ def attribute(tok, model, items, mu):
     try:
         logits = model(**enc, logits_to_keep=max(nt) + 1).logits
         s = item_scores(logits, enc, nt)
-        (s.sum() * SCALE).backward()
+        (s.sum() * scale).backward()
         mask = enc.attention_mask[..., None].float()
-        attr = torch.cat([((a.detach().float() - mu[li]) * (a.grad.float() / SCALE) * mask).sum(1)
+        attr = torch.cat([((a.detach().float() - mu[li]) * (a.grad.float() / scale) * mask).sum(1)
                           for li, a in enumerate(acts)], 1)
     finally:
         emb.remove()
@@ -170,7 +170,20 @@ def run():
             torch.cuda.empty_cache()
             a = torch.cat([attribute(tok, model, [items[i]], mu)[0] for i in sel])
         if not torch.isfinite(a).all():
-            raise RuntimeError(f"non-finite attribution for items {sel}")
+            # Seen on short arithmetic items batched with longer ones: the
+            # padded positions yield NaN, and NaN * mask 0 stays NaN. Alone,
+            # the same items are finite. Redo them one by one, then at lower
+            # loss scales in case fp16 overflow is the cause.
+            rows = []
+            for i in sel:
+                for sc in (SCALE, 16.0, 1.0):
+                    r = attribute(tok, model, [items[i]], mu, sc)[0]
+                    if torch.isfinite(r).all():
+                        break
+                else:
+                    raise RuntimeError(f"non-finite attribution for item {i} at every scale")
+                rows.append(r)
+            a = torch.cat(rows)
         mm[sel] = a.clamp(-65000, 65000).numpy().astype(np.float16)
         done[sel] = True
         if (j // bs) % 100 == 0 or j + bs >= len(todo):
