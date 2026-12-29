@@ -14,7 +14,10 @@ Steps:
    question has the mean vector of build questions *with the same chosen
    letter* subtracted. That also removes the shared core every question
    leans on; clustering happens on what differs between questions.
-5. PCA to N_PCS dimensions, fit on build questions only.
+   (Only for scale="l2". With 4-rotation attributions the letter is
+   cancelled at the source, and the default scale="logz" skips it.)
+5. scale="logz": log|attr| z-scored per neuron (see build()).
+6. PCA to N_PCS dimensions, fit on build questions only.
 """
 from __future__ import annotations
 
@@ -104,14 +107,16 @@ def letter_means(mm, bidx):
     return (s / n[:, None]).astype(np.float32)
 
 
-def build(require_checked: bool = True, out: Path = DATA / "features.npz"):
+def build(require_checked: bool = True, out: Path = DATA / "features.npz", scale: str = "logz"):
     t = table()
     mm = attr_memmap()
     ok = eligible(require_checked)
     idx = np.flatnonzero(ok)
     bidx = np.flatnonzero(ok & t["build"])
 
-    lm = letter_means(mm, bidx)
+    # letter-centering was for single-order attributions; with the 4-rotation
+    # average and per-neuron scaling it is not needed
+    lm = letter_means(mm, bidx) if scale == "l2" else None
     score = np.zeros(mm.shape[1], np.float64)
     for _, x in _rows(mm, bidx, lm):
         score += np.abs(x).sum(0)
@@ -122,6 +127,13 @@ def build(require_checked: bool = True, out: Path = DATA / "features.npz"):
     for sl, x in _rows(mm, idx, lm):
         X[[pos[q] for q in sl]] = x[:, neurons]
     isb = t["build"][idx]
+    if scale == "logz":
+        # ~10 neurons carry a large share of every vector's energy whatever
+        # the question, and without per-neuron scaling they dominate the PCA
+        # (on the task battery, clustering then recovers the tasks no better
+        # than chance: AMI 0.01 vs 0.53 with this scaling).
+        X = np.log1p(np.abs(X) / np.median(np.abs(X[isb]), 0).clip(1e-8))
+        X = (X - X[isb].mean(0)) / (X[isb].std(0) + 1e-6)
     pca = PCA(N_PCS, random_state=0).fit(X[isb])  # (PCA also re-centres)
     Z = pca.transform(X).astype(np.float32)
     kept = (score[neurons].sum() / score.sum())
