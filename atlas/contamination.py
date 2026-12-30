@@ -16,6 +16,7 @@ following is true?") and are marked uncheckable, not clean.
 from __future__ import annotations
 
 import json
+import os
 import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -28,9 +29,17 @@ API = "https://api.infini-gram.io/"
 INDEX = "v4_olmo-2-1124-13b-instruct_llama"
 WINDOW = 20
 MIN_WORDS = 12
-WORKERS = 2   # 8 got throttled, 4 got 'Forbidden' after ~1k questions
-PAUSE = 0.25  # seconds after each successful call, per worker
+# 8 workers got throttled; 2 workers at 0.25 s got this machine blocked
+# ('Forbidden') for over a day after ~5k questions. Default is now one
+# worker at 2 s, and the run stops at the first 'Forbidden' instead of
+# retrying into the limiter. Resumable: rerun to continue.
+WORKERS = int(os.environ.get("IG_WORKERS", 1))
+PAUSE = float(os.environ.get("IG_PAUSE", 2.0))
 OUT = Path("data/contamination.jsonl")
+
+
+class Blocked(Exception):
+    pass
 
 
 def windows(stem: str) -> list[str]:
@@ -50,10 +59,11 @@ def count(text: str) -> int:
             if "count" in j:
                 time.sleep(PAUSE)
                 return int(j["count"])
-            if j.get("message") == "Forbidden":  # API's rate limiter: back off hard
-                time.sleep(60)
-                continue
+            if j.get("message") == "Forbidden":  # API's rate limiter: stop the run
+                raise Blocked()
             raise RuntimeError(j)
+        except Blocked:
+            raise
         except Exception:
             time.sleep(min(2**attempt, 30))
     raise RuntimeError(f"infini-gram failed for: {text[:80]}")
@@ -83,11 +93,14 @@ def main():
     todo = [q for q in load_mmlu() if q.qid not in done]
     print(f"{len(done)} done, {len(todo)} to check")
     with OUT.open("a") as f, ThreadPoolExecutor(WORKERS) as pool:
-        for i, rec in enumerate(pool.map(check, todo)):
-            f.write(json.dumps(rec) + "\n")
-            if i % 500 == 0:
-                f.flush()
-                print(i, flush=True)
+        try:
+            for i, rec in enumerate(pool.map(check, todo)):
+                f.write(json.dumps(rec) + "\n")
+                if i % 100 == 0:
+                    f.flush()
+                    print(i, time.strftime("%H:%M"), flush=True)
+        except Blocked:
+            print("blocked by the API ('Forbidden'): stopped; rerun later to resume", flush=True)
     st = load_status()
     from collections import Counter
     print(Counter(st.values()))
