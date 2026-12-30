@@ -6,8 +6,9 @@ For each test item, this project records which MLP neurons the model's
 answer depends on. It then groups items by those neurons and checks the
 groups by removing neurons and seeing what breaks.
 
-Models: OLMo-2 1B (AI2) and Qwen2.5-1.5B (Alibaba), both base models, run
-in fp16 on a 6 GB RTX 2060.
+Models: four base models from four families, run in fp16 on a 6 GB RTX 2060:
+OLMo-2 1B (AI2), SmolLM2-1.7B (Hugging Face), Qwen2.5-1.5B (Alibaba) and
+Falcon3-1B (TII). The MMLU part uses OLMo only.
 
 ## Method
 
@@ -41,38 +42,62 @@ continuation.
 **Do items group by task when clustered on neurons alone?** (k-means,
 AMI with the task: 1 = perfect, 0 = unrelated)
 
-| | OLMo-2 1B | Qwen2.5-1.5B |
-|---|---|---|
-| AMI with task | 0.49 | **0.76** |
-| overlap of different tasks' top-1% sets | 61–85% | **5–38%** |
-| overlap of two halves of the same task (ceiling) | 88–91% | 70–90% |
+| | OLMo-2 1B | SmolLM2-1.7B | Qwen2.5-1.5B | Falcon3-1B |
+|---|---|---|---|---|
+| AMI with task | 0.49 | 0.74 | 0.76 | **0.82** |
+| overlap of different tasks' top-1% sets | 61–85% | 9–48% | 5–38% | **2–31%** |
+| overlap of two halves of the same task (ceiling) | 88–91% | 73–91% | 70–90% | 69–91% |
+
+This alone is weak evidence: a sentence embedding of the item text
+recovers the tasks just as well (AMI 0.83), so items of different tasks
+are easy to tell apart. The ablations below are the real test.
 
 **Removing each task's *specific* 1% of neurons** (top by importance for
-the task minus mean importance for the others). The table shows the mean
-change in held-out log-prob; more negative means more damage. Random 1%
-sets cost −0.01 to −0.19.
+the task minus mean importance for the others). Mean change in held-out
+log-prob, own task vs the other six (mean); more negative means more
+damage. Random 1% sets cost −0.01 to −0.23.
 
-| task whose neurons are removed | OLMo: own task | OLMo: other tasks (mean) | Qwen: own task | Qwen: other tasks (mean) |
+| task whose neurons are removed | OLMo | SmolLM2 | Qwen | Falcon3 |
 |---|---|---|---|---|
-| code | **−3.18** | −0.60 | **−2.37** | −0.08 |
-| arithmetic | **−3.88** | −0.50 | **−3.34** | −0.60 |
-| German | **−3.09** | −0.79 | **−3.84** | −0.31 |
-| facts | **−2.12** | −0.40 | **−2.53** | −0.14 |
-| poetry | **−1.02** | −0.36 | **−3.26** | −1.93 |
-| English | −0.38 | −0.44 | −0.55 | −0.21 |
-| MMLU (as text) | −0.58 | −0.68 | −0.51 | −0.21 |
+| code | **−3.18** vs −0.60 | **−3.65** vs −0.75 | **−2.37** vs −0.08 | **−1.88** vs −0.03 |
+| arithmetic | **−3.88** vs −0.50 | **−3.40** vs −0.40 | **−3.34** vs −0.60 | **−2.72** vs −0.14 |
+| German | **−3.09** vs −0.79 | **−3.38** vs −0.49 | **−3.84** vs −0.31 | **−2.85** vs −0.17 |
+| facts | **−2.12** vs −0.40 | **−3.77** vs −0.43 | **−2.53** vs −0.14 | +0.27 vs −0.03 |
+| poetry | **−1.02** vs −0.36 | **−2.16** vs −0.33 | **−3.26** vs −1.93 | **−1.17** vs −0.06 |
+| English | −0.38 vs −0.44 | −1.18 vs −0.69 | −0.55 vs −0.21 | −0.28 vs −0.08 |
 
 Removing the *most important* neurons for a task hurts every task: they
 are a shared core. Removing the *most specific* ones hurts mainly that
-task. Code, arithmetic, German and short factual answers have such sets
-in both models. Qwen's are sharper: its code set costs code −2.4 and
-everything else −0.1.
+task. Code, arithmetic and German have such sets in all four models;
+short factual answers in three. Falcon3 is the exception there, and it is
+also by far the worst at the facts task (mean log-prob −5.2, against
+−2.8 to −3.0 for the others): no skill, no specific neurons for it.
 
-English prose and MMLU have no specific set. English is the model's
-default activity, and MMLU answers are factual English.
+English prose and MMLU have no clear specific set in any model. English
+is the models' default activity, and MMLU answers are factual English.
 
-Arithmetic and facts share neurons in OLMo, plausibly because both
-produce short exact answers.
+OLMo is the outlier, with heavily shared top sets. Arithmetic and facts
+share neurons in OLMo, plausibly because both produce short exact answers.
+
+Two models (SmolLM2, Qwen) each have one neuron in layer 1 whose removal
+alone breaks everything (attention-sink machinery); a screen finds these
+and excludes them from every set (pitfall 5).
+
+**Do different families group items the same way?** (`atlas/xmodel.py`,
+`results/xmodel_battery.md`). For every pair of models: the correlation
+of item-to-item similarity in neuron space (RSA, Spearman).
+
+- All item pairs: 0.54–0.70. A shuffled baseline gives 0.00.
+- Within a single task, after partialling out text-embedding similarity
+  and length difference: code 0.51, facts 0.56, MMLU 0.54, English 0.40,
+  German 0.35, poetry 0.35, arithmetic 0.22.
+- Each model's similarity correlates only 0.07–0.26 with the text
+  embedding's.
+
+So four models from different teams and different training data agree on
+which items are alike, even inside one task, far more than either
+agrees with the wording. The neuron groupings say something about the
+items, not one model's quirks.
 
 Full tables: `results/battery_*.md`.
 
@@ -91,11 +116,34 @@ Clusters follow *kinds of work*, partly across subject lines (8 clusters,
 AMI with subject is 0.23 and with prompt length 0.25, so length is as
 strong a factor as topic.
 
-Pruning (keeping only one cluster's neurons) was weak:
+**But the MMLU clusters do not have their own neurons.** The battery's
+test, run on all 8 clusters (`prune remove`, 150 held-out questions each):
+remove a cluster's most specific 1% of neurons and score every cluster.
+The measure is the change in log-prob of the full model's own answer.
 
-- Below about 40% of neurons kept, every set collapses to chance.
-- Cluster sets beat the global set by at most 2–4 points.
-- That test was run on the earlier, flawed clusters (see pitfall 4 below).
+| removed | own cluster | other clusters (mean) |
+|---|---|---|
+| each cluster's specific 1% (range over the 8) | −0.10 to −0.49 | −0.15 to −0.42 |
+| globally most important 1% | | −0.39 |
+| random 1% (3 sets) | | −0.01 to −0.03 |
+
+Every set hurts in the same pattern: most on the clusters the model is
+most confident on, which have the most to lose. The "specific" sets act
+like the shared core. Only one cluster's set hurts its own cluster more
+than the rest (−0.49 vs −0.24), and that cluster is hit about as hard by
+every other set. Contrast the battery, where code's set costs code −2.4
+and everything else −0.1.
+
+Keep-only pruning on clusters 4 (calculation) and 7 (long passages), at
+40, 60 and 80% kept, gives the same answer. The cluster sets share
+89–97% of their neurons and never beat the global set (agreement with the
+full model: 40–50% at 40% kept, 65–78% at 60%, 91–96% at 80%; random
+sets of the same size: 21–48%).
+
+So MMLU clusters reflect *how* a question is handled (confidence,
+calculation, passage length) on shared machinery. Separable neuron sets
+appear only between activities as different as code, arithmetic and
+German.
 
 ## Pitfalls found on the way (each one changed a result)
 
@@ -127,6 +175,10 @@ Pruning (keeping only one cluster's neurons) was weak:
   are excluded. Battery items (Wikipedia, HumanEval, Gutenberg poetry) are
   very likely in training data; that matters less here, since the
   question is which neurons do the work, not how well.
+- **Surface features.** Tasks differ in wording, so task-level clustering
+  is easy (a text embedding does it too). The ablation and the controlled
+  within-task agreement are the evidence; only length and a MiniLM
+  embedding were controlled for.
 - **Analysis choices.** For battery clustering, four feature scalings were
   tried on the same data and the best was kept, so the AMI figures are
   slightly optimistic (the other variants scored 0.49).
@@ -148,4 +200,5 @@ ATLAS_MODEL=olmo2-1b python -m atlas.tasks report  # -> runs/battery.md
 
 Models are listed in `atlas/config.py`. The MMLU pipeline is
 `attribute means|answers|run`, then `features`, then
-`cluster scan|fit K`, then `prune pair 1 2 abs`.
+`cluster scan|fit K`, then `prune pair 1 2 abs` and `prune remove`.
+Cross-model battery comparison: `python -m atlas.xmodel`.
