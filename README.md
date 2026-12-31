@@ -10,6 +10,23 @@ Models: four base models from four families, run in fp16 on a 6 GB RTX 2060:
 OLMo-2 1B (AI2), SmolLM2-1.7B (Hugging Face), Qwen2.5-1.5B (Alibaba) and
 Falcon3-1B (TII). The MMLU part uses OLMo only.
 
+## Summary
+
+- **Yes, for activities that are different enough.** In all four model
+  families, removing a task's most specific 1% of MLP neurons costs that
+  task 1.9–3.9 log-prob, and the other tasks 0.03–0.8. This holds for
+  code, arithmetic and German in every model.
+- **Models from different families agree on which items are alike,**
+  even within one task and after removing what wording and length
+  explain. The groupings reflect the items, not one model's quirks.
+- **School subjects do not get their own neurons.** MMLU questions cluster
+  by *how* they are handled (calculation, long passages, confidence), but
+  those clusters run on shared machinery.
+- **A task's neurons alone do not make a useful small model.** Without
+  retraining, a dense model 3–5x smaller beats the pruned task experts.
+
+![Removing each task's specific neurons](results/fig_ablation.png)
+
 ## Method
 
 - **Neuron:** one channel of an MLP's hidden layer, the input to
@@ -91,7 +108,7 @@ of item-to-item similarity in neuron space (RSA, Spearman).
 - Within a single task, after partialling out text-embedding similarity
   and length difference: code 0.51, facts 0.56, MMLU 0.54, English 0.40,
   German 0.35, poetry 0.35, arithmetic 0.22.
-- Each model's similarity correlates only 0.07–0.26 with the text
+- Each model's similarity correlates only 0.04–0.27 with the text
   embedding's.
 
 So four models from different teams and different training data agree on
@@ -99,7 +116,10 @@ which items are alike, even inside one task, far more than either
 agrees with the wording. The neuron groupings say something about the
 items, not one model's quirks.
 
-Full tables: `results/battery_*.md`.
+![Cross-model agreement within tasks](results/fig_agreement.png)
+
+Full tables: `results/battery_*.md`. (AMI figures differ by up to 0.04
+between `battery_*.md` and `xmodel_battery.md`: separate k-means runs.)
 
 ### 2. MMLU (OLMo, 12.5k questions, `atlas/attribute.py` and onward)
 
@@ -170,6 +190,40 @@ recovery training (distillation, typically billions of tokens), pruned
 models lose to dense ones of equal size. Chaining such experts into an
 ensemble would not pay off untrained.
 
+![Pruned experts vs dense small models](results/fig_experts.png)
+
+## Related work
+
+None of the headline findings are new on their own; the combination
+(per-item attribution, then clustering, then removal tests, across four
+families on one consumer GPU) is the contribution here.
+
+- **Task- and domain-specific neurons.** Language-specific neurons in
+  multilingual LLMs (Tang et al. 2024, *Language-Specific Neurons*);
+  skill neurons in prompt-tuned models (Wang et al. 2022); knowledge
+  neurons for facts (Dai et al. 2022). The German result here matches the
+  language-neuron work.
+- **Modularity in dense models.** MoEfication (Zhang et al. 2022) splits
+  dense FFNs into experts by co-activation; Deja Vu (Liu et al. 2023)
+  shows input-dependent sparsity that grows with model size. Both found
+  this easiest in ReLU models; these models use SwiGLU, whose neurons are
+  rarely fully off.
+- **Attribution and ablation.** Attribution patching (Nanda 2023; Syed et
+  al. 2023) is the gradient-times-activation estimate used here; mean
+  ablation follows the causal-scrubbing and circuit literature. Features
+  are spread across neurons (superposition, Elhage et al. 2022), so sparse
+  autoencoders or transcoders would give a cleaner unit.
+- **Cross-model similarity.** RSA (Kriegeskorte et al. 2008) and CKA
+  (Kornblith et al. 2019); the Platonic Representation Hypothesis (Huh et
+  al. 2024) argues representations converge across models. The
+  cross-family agreement here is a small, neuron-level instance.
+- **Pruning.** SparseGPT (Frantar & Alistarh 2023) and Wanda (Sun et al.
+  2023) prune large models with little loss and no retraining; small
+  models degrade much faster. LLM-Pruner (Ma et al. 2023), Sheared-LLaMA
+  (Xia et al. 2023) and Minitron (Muralidharan et al. 2024) show that
+  structured pruning works when followed by recovery training or
+  distillation, which matches section 3.
+
 ## Pitfalls found on the way (each one changed a result)
 
 1. **Answer letter.** Single-order MMLU attributions clustered perfectly by
@@ -227,3 +281,9 @@ Models are listed in `atlas/config.py`. The MMLU pipeline is
 `attribute means|answers|run`, then `features`, then
 `cluster scan|fit K`, then `prune pair 1 2 abs` and `prune remove`.
 Cross-model battery comparison: `python -m atlas.xmodel`.
+Figures from the files in `results/` (no GPU): `python -m atlas.figures`.
+Task experts: `ATLAS_MODEL=smollm2-1.7b python -m atlas.tasks keeponly`,
+and `tasks baseline` for the dense comparison models.
+
+Hardware: everything ran on one 6 GB RTX 2060 in fp16. A full battery
+pass (means, attribution, ablation) takes a few hours per model.
