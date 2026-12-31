@@ -287,3 +287,10 @@ and `tasks baseline` for the dense comparison models.
 
 Hardware: everything ran on one 6 GB RTX 2060 in fp16. A full battery
 pass (means, attribution, ablation) takes a few hours per model.
+
+## Credits
+
+Built by John Theurer together with Claude (Anthropic) in Claude Code:
+the experiments were designed and steered in conversation, and Claude
+wrote most of the code and made the commits, which carry a
+`Co-Authored-By: Claude` line. MIT licensed (`LICENSE`).
