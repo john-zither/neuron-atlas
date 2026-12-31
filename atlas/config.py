@@ -24,6 +24,9 @@ MODELS = {
     "smollm2-1.7b": "HuggingFaceTB/SmolLM2-1.7B",
     "qwen2.5-1.5b": "Qwen/Qwen2.5-1.5B",
     "falcon3-1b": "tiiuae/Falcon3-1B-Base",
+    # dense baselines for pruned experts (same tokenizer as smollm2-1.7b)
+    "smollm2-360m": "HuggingFaceTB/SmolLM2-360M",
+    "smollm2-135m": "HuggingFaceTB/SmolLM2-135M",
 }
 DEFAULT = "olmo2-1b"
 NAME = os.environ.get("ATLAS_MODEL", DEFAULT)

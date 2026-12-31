@@ -433,6 +433,70 @@ def report():
     print("".join(out))
 
 
+KEEP = DATA / "bat_keeponly.json"
+
+
+def keeponly(fracs=(0.1, 0.2, 0.4, 0.6)):
+    """Feasibility test for task experts: keep only a task's most important
+    neurons (mean |attr| on its build items), mean-ablate the rest, score
+    all held-out items. Compared with the globally important set and
+    random sets of the same size. Critical neurons are always kept, so a
+    set is not broken just by missing one of them. Reports mean target
+    log-prob and next-token accuracy per task, next to the full model's."""
+    items = load_items()
+    I, _ = importance(items)
+    tok, model = M.load()
+    mu = torch.load(MEANS)
+    L, W = M.n_neurons(model)
+    N = L * W
+    held = [i for i, it in enumerate(items) if it.split == "heldout"]
+    hitems = [items[i] for i in held]
+    ht = np.array([it.task for it in hitems])
+    crit = json.loads(CRITICAL.read_text())["critical"] if CRITICAL.exists() else []
+    lp0, acc0 = score(tok, model, hitems)
+    res = {"model": NAME, "neurons": N, "critical": crit, "runs": [],
+           "full": {t: [float(lp0[ht == t].mean()), float(acc0[ht == t].mean())] for t in TASKS}}
+    print("full", res["full"], flush=True)
+    rng = np.random.default_rng(0)
+    G = I.mean(0)
+
+    def go(name, f, order):
+        n = int(f * N)
+        keep = torch.zeros(N)
+        keep[torch.from_numpy(np.asarray(order[:n]).copy())] = 1
+        keep[crit] = 1
+        ab = Ablation(model, keep.view(L, W), mu)
+        try:
+            lp, acc = score(tok, model, hitems, ablation=ab)
+        finally:
+            ab.remove()
+        per = {t: [float(lp[ht == t].mean()), float(acc[ht == t].mean())] for t in TASKS}
+        res["runs"].append({"set": name, "frac": f, "per": per})
+        print(name, f, " ".join(f"{t}:{v[0]:+.2f}/{v[1]:.0%}" for t, v in per.items()), flush=True)
+        KEEP.write_text(json.dumps(res, indent=1))
+
+    for f in fracs:
+        for t, name in enumerate(TASKS):
+            go(name, f, np.argsort(-I[t]))
+        go("global", f, np.argsort(-G))
+        go("random", f, rng.permutation(N))
+
+
+def baseline():
+    """Score the held-out items with the unmodified current model: dense
+    small models as the bar a pruned expert of the same size must clear."""
+    items = load_items()
+    tok, model = M.load()
+    hitems = [it for it in items if it.split == "heldout"]
+    ht = np.array([it.task for it in hitems])
+    lp, acc = score(tok, model, hitems)
+    nparams = sum(p.numel() for p in model.parameters())
+    out = {"model": NAME, "params": nparams,
+           "full": {t: [float(lp[ht == t].mean()), float(acc[ht == t].mean())] for t in TASKS}}
+    (DATA / "bat_baseline.json").write_text(json.dumps(out, indent=1))
+    print(out, flush=True)
+
+
 def M_layers(N):
     from .config import MODEL_ID
     from transformers import AutoConfig
@@ -440,4 +504,4 @@ def M_layers(N):
 
 
 if __name__ == "__main__":
-    {"run": run, "ablate": ablate, "report": report}[sys.argv[1]]()
+    {"run": run, "ablate": ablate, "report": report, "keeponly": keeponly, "baseline": baseline}[sys.argv[1]]()
