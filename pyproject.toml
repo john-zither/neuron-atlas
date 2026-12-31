@@ -13,6 +13,7 @@ dependencies = [
     "matplotlib",
     "requests",
     "sentence-transformers",
+    "langdetect>=1.0.9",
 ]
 
 [tool.uv]
