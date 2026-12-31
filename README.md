@@ -145,6 +145,31 @@ calculation, passage length) on shared machinery. Separable neuron sets
 appear only between activities as different as code, arithmetic and
 German.
 
+### 3. Can a task's neurons alone make a useful small expert? (`tasks keeponly`, `tasks baseline`)
+
+Keep only a task's most important MLP neurons, mean-ablate the rest, no
+retraining. Held-out next-token accuracy on that task, SmolLM2-1.7B,
+against the dense SmolLM2-360M and -135M (same tokenizer, so directly
+comparable). Only the MLP is pruned, so even 10% kept is still ~0.6B
+parameters.
+
+| task | 1.7B full | 60% kept (~1.2B) | 40% (~1.0B) | 20% (~0.74B) | 10% (~0.62B) | dense 360M | dense 135M |
+|---|---|---|---|---|---|---|---|
+| code | 76% | 66% | 49% | 25% | 9% | **72%** | 67% |
+| arithmetic | 70% | 70% | **67%** | 52% | 38% | 53% | 36% |
+| German | 55% | 42% | 31% | 12% | 4% | **48%** | 40% |
+| English | 53% | 39% | 29% | 10% | 3% | **49%** | 45% |
+| facts | 45% | 28% | 16% | 10% | 5% | **37%** | 27% |
+
+A dense model 3–5x smaller beats every pruned expert, except arithmetic,
+where the 40% expert wins at almost 3x the size. Task-chosen sets beat
+the globally important set by only a few points (Falcon3, the most
+specialised model: 3–11 points for code, arithmetic and German at 20–40%
+kept). This matches the pruning literature: at this scale, without
+recovery training (distillation, typically billions of tokens), pruned
+models lose to dense ones of equal size. Chaining such experts into an
+ensemble would not pay off untrained.
+
 ## Pitfalls found on the way (each one changed a result)
 
 1. **Answer letter.** Single-order MMLU attributions clustered perfectly by
