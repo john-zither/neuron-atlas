@@ -338,7 +338,9 @@ def train(name, steps=None, micro=4, accum=8, lr=2e-4, warm=100, eval_every=250)
 
 
 @torch.no_grad()
-def val_loss(m, va, bs=8):
+def val_loss(m, va, bs=2):
+    # bs 2: during 360m training, Adam state leaves too little room for a
+    # float copy of 8 x 512 x 49k logits (crashed at the first val step)
     m.eval()
     tot = 0.0
     for s in range(0, len(va), bs):
@@ -346,6 +348,7 @@ def val_loss(m, va, bs=8):
         with torch.autocast("cuda", dtype=torch.float16):
             lg = m(input_ids=x[:, :SEQ]).logits
         tot += F.cross_entropy(lg.float().reshape(-1, lg.shape[-1]), x[:, 1:].reshape(-1), reduction="sum").item()
+        del lg
     return tot / (len(va) * SEQ)
 
 
@@ -415,8 +418,13 @@ def evaluate(name, ckpt=None):
         tok.pad_token = tok.eos_token
     m = load_model(name, ckpt)
     probs = problems()
-    gens = generate(tok, m, [p["prompt"] for p in probs])
-    ok = [run_test(p["prompt"] + g + "\n\n" + p["test"]) for p, g in zip(probs, gens)]
+    # Prompts end in a bare newline. In training every file ends with a
+    # newline then EOS, so a lone trailing newline token reads as end of
+    # file and the distilled student emitted EOS at once (0/664). As in
+    # bigcode-evaluation-harness, strip it and let the model write it.
+    prompts = [p["prompt"].rstrip() for p in probs]
+    gens = generate(tok, m, prompts, bs=4 if nparams(m) > 1e9 else 16)  # 1.7B + 16 KV caches ran out of memory
+    ok = [run_test(pr + g + "\n\n" + p["test"]) for pr, p, g in zip(prompts, probs, gens)]
     res = dict(name=name, ckpt=str(ckpt) if ckpt else None, params=nparams(m))
     for key, sel in (("humaneval", lambda p: p["src"] == "humaneval"), ("mbpp", lambda p: p["src"] == "mbpp"),
                      ("all", lambda p: True), ("unseen", lambda p: not p["build"])):
