@@ -123,7 +123,37 @@ def fig_experts():
     fig.savefig(RES / "fig_experts.png", dpi=150)
 
 
+def fig_steer():
+    d = json.loads((RES / "steer_summary.json").read_text())
+    fig, axes = plt.subplots(2, 4, figsize=(12, 5.2), sharex=True, sharey="row")
+    styles = {"specific": (BLUE, "-o", "German-specific 1%"),
+              "random-norm": (ORANGE, "--D", "random 1%, same push size"),
+              "random": (GRAY, ":o", "random 1%, own push")}
+    for j, (m, name) in enumerate(MODELS):
+        rows = [r for r in d[m] if r["dir"] == "en->de"]
+        base = next(r for r in rows if r["alpha"] == 0)
+        for sname, (c, fmt, lab) in styles.items():
+            rs = [base] + sorted((r for r in rows if r["set"] == sname and r["alpha"] > 0), key=lambda r: r["alpha"])
+            xs = list(range(len(rs)))
+            axes[0, j].plot(xs, [r["success"] for r in rs], fmt, color=c, lw=2, ms=5, label=lab)
+            axes[1, j].plot(xs, [r["distinct2"] for r in rs], fmt, color=c, lw=2, ms=5)
+        axes[0, j].set_title(name, color=TEXT)
+        axes[1, j].set_xticks(range(5), ["0", "0.5", "1", "2", "4"])
+        axes[1, j].set_xlabel("steering strength")
+    axes[0, 0].set_ylabel("output in German")
+    axes[1, 0].set_ylabel("distinct word pairs\n(low = looping)")
+    axes[0, 0].set_ylim(-0.03, 1.03)
+    axes[1, 0].set_ylim(0, 1)
+    h, l = axes[0, 0].get_legend_handles_labels()
+    fig.legend(h, l, loc="lower center", ncol=3, fontsize=9)
+    fig.suptitle("Steering English text toward German by shifting 1% of MLP neurons",
+                 color=TEXT, fontsize=11, x=0.01, ha="left")
+    fig.tight_layout(rect=(0, 0.06, 1, 1))
+    fig.savefig(RES / "fig_steer.png", dpi=150)
+
+
 if __name__ == "__main__":
+    fig_steer()
     fig_ablation()
     fig_agreement()
     fig_experts()

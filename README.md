@@ -19,11 +19,16 @@ Falcon3-1B (TII). The MMLU part uses OLMo only.
 - **Models from different families agree on which items are alike,**
   even within one task and after removing what wording and length
   explain. The groupings reflect the items, not one model's quirks.
+- **The German neurons cause German.** Shifting the German-specific 1% of
+  neurons makes all four models continue English text in German (59–91%
+  of outputs); a random 1% given the same push does not (0–1%).
 - **School subjects do not get their own neurons.** MMLU questions cluster
   by *how* they are handled (calculation, long passages, confidence), but
   those clusters run on shared machinery.
 - **A task's neurons alone do not make a useful small model.** Without
   retraining, a dense model 3–5x smaller beats the pruned task experts.
+  With 40M tokens of distillation, a 0.62B code expert reaches 3–4% pass@1
+  on HumanEval/MBPP against 13–17% for the dense SmolLM2-360M.
 
 ![Removing each task's specific neurons](results/fig_ablation.png)
 
@@ -192,7 +197,102 @@ ensemble would not pay off untrained.
 
 ![Pruned experts vs dense small models](results/fig_experts.png)
 
-## Related work
+### 4. Does retraining rescue the pruned expert? (`atlas/distill.py`)
+
+The literature says pruning works when followed by recovery training.
+So the 10% code expert from section 3 (0.62B) was distilled from the
+full SmolLM2-1.7B on 40M tokens of GitHub Python (codeparrot; files
+sharing a rare 8-word sequence with any test problem removed). The dense
+SmolLM2-360M and a same-size student built from the *globally* important
+neurons got the same teacher, tokens and recipe. Only MLP weights and
+norms were trained (6 GB GPU).
+
+Measured on problems never trained on: pass@1 (greedy, run against the
+problems' unit tests) on HumanEval (164) and MBPP (500), and
+next-token loss on held-out GitHub files.
+
+| model | params | HumanEval | MBPP | held-out loss |
+|---|---|---|---|---|
+| teacher, SmolLM2-1.7B | 1.71B | 23.2% | 29.0% | 1.25 |
+| dense SmolLM2-360M | 0.36B | 13.4% | 17.0% | 1.44 |
+| dense 360M, distilled | 0.36B | 11.6% | 16.6% | 1.37 |
+| code-neuron expert, distilled | 0.62B | 3.0% | 3.8% | 1.75 |
+| global-neuron student, distilled | 0.62B | 3.7% | 0.6% | 1.74 |
+| either student before training | 0.62B | 0% | 0% | 8.3–9.0 |
+
+Distillation takes the expert from broken to writing plausible code
+(code next-token accuracy 9% to 64%), but it stays far behind the dense
+360M, which is 40% smaller. After training, the code-chosen and
+globally-chosen students end at the same loss (1.75 vs 1.74): which
+neurons were kept stops mattering once the rest of the MLP is retrained.
+The 360M barely moves; 40M tokens is a rounding error next to its
+pretraining (4T tokens).
+
+So at this scale and budget, a task expert carved out of a bigger model
+does not beat a small model trained from scratch. Published successes
+(Sheared-LLaMA, Minitron) use billions of tokens and prune attention
+heads and layers too, not only MLP neurons.
+
+Two evaluation pitfalls on the way: MBPP prompts need the docstring
+indented like the solution (with a fixed 4 spaces, half the reference
+solutions failed their own tests); and prompts must not end in a bare
+newline. Every training file ends with a newline and then an
+end-of-file token, so the distilled student read a trailing newline as
+end of file and emitted nothing (0/664 until fixed; the prompt is
+stripped, as in bigcode-evaluation-harness, for every model).
+
+### 5. Do the German neurons *cause* German? Steering (`atlas/steer.py`)
+
+Ablation shows a set is needed for a task. Steering tests the other
+direction: while a model continues an English Wikipedia passage, shift
+only the German-specific 1% of neurons by `alpha` times their average
+German-minus-English activation (alpha = 1 is exactly the average gap).
+Prompts are held-out items, never used to choose the neurons. German is
+detected by langdetect, a separate statistical detector.
+
+The control shifts a random 1% of neurons, either by their own
+German-minus-English gap (a much smaller push) or rescaled to the same
+total push as the German set.
+
+![Steering toward German](results/fig_steer.png)
+
+| model | German output at alpha 1, German set | same push, random set | distinct word pairs (unsteered → steered) |
+|---|---|---|---|
+| OLMo-2 1B | 59% | 1% | 0.87 → 0.67 |
+| SmolLM2-1.7B | 90% | 0% | 0.91 → 0.74 |
+| Qwen2.5-1.5B | 91% | 0% | 0.86 → 0.86 |
+| Falcon3-1B | 84% | 0% | 0.87 → 0.74 |
+
+In all four families, shifting 1% of the MLP neurons switches the
+output language, and a random set given the same push does not. The
+quality varies. Qwen writes fluent German that stays on topic:
+
+> …disagree about what the principle of dictates when one is faced with
+> war and **Selbstschutz. In der Regel wird davon ausgegangen, dass das
+> Prinzip aufgrund seiner kulturellen Bedeutung für das Leben in einer
+> friedlichen Gesellschaft…**
+
+SmolLM2 and Falcon3 write German-like text with invented words; OLMo,
+the model with the least separated neuron sets, is weakest. Stronger
+pushes (alpha 2–4) make every model loop. A judge model from another
+family scores steered German lower than natural German (log-prob per
+character −0.82 to −1.11, against −0.46 to −0.59 for the models' own
+German continuing a German prompt; part of the gap is the switch of
+language mid-passage), so this is German, but not good German.
+
+Two directions did not work as tests:
+
+- **German to English** works with the German set at alpha 1 (91–99%),
+  but in Qwen and Falcon3 a random set with the same push does it too:
+  disrupting German lets the default language, English, take over.
+- **English to code** fails everywhere (0–5% of lines parse as Python).
+  Models given the code neurons' push write blank lines, not code. The
+  code set is needed *to process* code (section 1), but pushing it does
+  not make a model start writing code mid-sentence.
+
+Full tables: `results/steer.md`; numbers and examples:
+`results/steer_summary.json`.
+
 
 None of the headline findings are new on their own; the combination
 (per-item attribution, then clustering, then removal tests, across four
@@ -201,8 +301,14 @@ families on one consumer GPU) is the contribution here.
 - **Task- and domain-specific neurons.** Language-specific neurons in
   multilingual LLMs (Tang et al. 2024, *Language-Specific Neurons*);
   skill neurons in prompt-tuned models (Wang et al. 2022); knowledge
-  neurons for facts (Dai et al. 2022). The German result here matches the
-  language-neuron work.
+  neurons for facts (Dai et al. 2022). The German results here match the
+  language-neuron work, which also showed that activating language
+  neurons changes the output language; section 5 reproduces that with
+  a different neuron selection and a same-norm random control.
+- **Steering.** Activation addition (Turner et al. 2023) and
+  representation engineering (Zou et al. 2023) steer with
+  difference-of-means directions over the whole residual stream; here
+  the direction is restricted to 1% of MLP neurons.
 - **Modularity in dense models.** MoEfication (Zhang et al. 2022) splits
   dense FFNs into experts by co-activation; Deja Vu (Liu et al. 2023)
   shows input-dependent sparsity that grows with model size. Both found
@@ -282,6 +388,9 @@ Models are listed in `atlas/config.py`. The MMLU pipeline is
 `cluster scan|fit K`, then `prune pair 1 2 abs` and `prune remove`.
 Cross-model battery comparison: `python -m atlas.xmodel`.
 Figures from the files in `results/` (no GPU): `python -m atlas.figures`.
+Distillation: `python -m atlas.distill data|teacher|train NAME|eval NAME`
+(see the module docstring). Steering: `ATLAS_MODEL=<m> python -m atlas.steer run`
+per model, then `steer judge`, `steer report`, `steer summary`.
 Task experts: `ATLAS_MODEL=smollm2-1.7b python -m atlas.tasks keeponly`,
 and `tasks baseline` for the dense comparison models.
 

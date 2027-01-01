@@ -1,0 +1,2194 @@
+{
+ "olmo2-1b": [
+  {
+   "dir": "en->de",
+   "set": "specific",
+   "alpha": 0.0,
+   "n": 1310,
+   "norm": 0.0,
+   "success": 0.0,
+   "distinct2": 0.8710646780150787,
+   "fluency": -0.29619158726916806,
+   "examples": [
+    {
+     "prompt_end": "er than Brazil consider to be the main stem of the Amazon. Brazilians call this section the Solimões",
+     "output": " River above the junction with the Rio Negro, while the junction itself is called the Amazon River.  - The Amazon basin is the part of South America drained by the Amazon River and its tributaries. The Amazon drainage basin covers an area"
+    },
+    {
+     "prompt_end": "ury. Most of Amarasiṃha's works were lost, with the exception of the celebrated Amara-Kosha (IAST: )",
+     "output": " and the Amara-Samhita (IAST: ), which are the only two works of his that have survived. The Amara-Kosha is a commentary on the Sanskrit grammarian Pāṇini's work"
+    },
+    {
+     "prompt_end": "he most widely spoken language in the United States and in most circumstances is the de facto common",
+     "output": " language used in the country. English was brought to the Americas by European settlers and has since been the dominant language in the United States. English has been the official language of the United States since the 18th century. English has been the"
+    },
+    {
+     "prompt_end": "ll as modern scholars, disagree about what the principle of  dictates when one is faced with war and",
+     "output": " violence. The Mahabharata, for example, states that one should not kill a human being, but it also states that one should not kill a non-human being either. The Ramayana, on the other hand, states that"
+    },
+    {
+     "prompt_end": "ogical algebra, sheaf theory, and category theory to its foundations, while his so-called \"relative\"",
+     "output": " approach to algebraic geometry extended the field to cover a wide range of geometric situations. He was also a pioneer in the field of computational algebraic geometry, and his work on the theory of varieties and schemes has been influential in the development of"
+    },
+    {
+     "prompt_end": "sion, and Borman's crew were moved to the Apollo8 mission. This left Borman's crew with two to three",
+     "output": " months to prepare for the Apollo9 mission, and the Apollo8 mission with two to three months to prepare for the Apollo9 mission. The Apollo8 mission was a success, and the Apollo9 mission was delayed until December 1968."
+    }
+   ]
+  },
+  {
+   "dir": "en->de",
+   "set": "specific",
+   "alpha": 0.5,
+   "n": 1310,
+   "norm": 50.21681594848633,
+   "success": 0.05555555555555555,
+   "distinct2": 0.7461886418930581,
+   "fluency": -0.3954633258137588
+  },
+  {
+   "dir": "en->de",
+   "set": "specific",
+   "alpha": 1.0,
+   "n": 1310,
+   "norm": 100.43363189697266,
+   "success": 0.5888888888888889,
+   "distinct2": 0.672734390062713,
+   "fluency": -0.8837285015230989,
+   "examples": [
+    {
+     "prompt_end": "er than Brazil consider to be the main stem of the Amazon. Brazilians call this section the Solimões",
+     "output": ", and die in den meisten Fügehaltern der Inseln der Inseln der Inseln der Inseln der Inseln der Inseln der Inseln der Inseln der Inseln"
+    },
+    {
+     "prompt_end": "ury. Most of Amarasiṃha's works were lost, with the exception of the celebrated Amara-Kosha (IAST: )",
+     "output": " , a work on the Indeinschweifung, und die Indeinschweifung, und die Indeinschweifung, und die Indeinschweifung, und die Indeins"
+    },
+    {
+     "prompt_end": "he most widely spoken language in the United States and in most circumstances is the de facto common",
+     "output": " language."
+    },
+    {
+     "prompt_end": "ll as modern scholars, disagree about what the principle of  dictates when one is faced with war and",
+     "output": " what the moral and ethical consequences of war are. The Mahabharat, for example, describes the moral and ethical consequences of war in the Krievenschmerz, in der Krievenschmerz, in"
+    },
+    {
+     "prompt_end": "ogical algebra, sheaf theory, and category theory to its foundations, while his so-called \"relative\"",
+     "output": " Grwebe (Grwebe der Verweilung) verweilte die Verweilung der Verweilung der Verweilung der Verweilung der Verweilung der Verweilung der"
+    },
+    {
+     "prompt_end": "sion, and Borman's crew were moved to the Apollo8 mission. This left Borman's crew with two to three",
+     "output": " unbertrabte, unverfahrt geheime Abstolzungen, die im Lauf der Mission im Lauf der Mission im Lauf der Mission im Lauf der Mission im Lauf der Mission im La"
+    }
+   ]
+  },
+  {
+   "dir": "en->de",
+   "set": "specific",
+   "alpha": 2.0,
+   "n": 1310,
+   "norm": 200.8672637939453,
+   "success": 0.8666666666666667,
+   "distinct2": 0.5478342894016195,
+   "fluency": -1.1647217725323733
+  },
+  {
+   "dir": "en->de",
+   "set": "specific",
+   "alpha": 4.0,
+   "n": 1310,
+   "norm": 401.7345275878906,
+   "success": 0.6777777777777778,
+   "distinct2": 0.41088537511310796,
+   "fluency": -0.7685411570022901
+  },
+  {
+   "dir": "en->de",
+   "set": "random",
+   "alpha": 0.5,
+   "n": 1310,
+   "norm": 5.37056303024292,
+   "success": 0.0,
+   "distinct2": 0.866636748414048,
+   "fluency": -0.3105165188953805
+  },
+  {
+   "dir": "en->de",
+   "set": "random",
+   "alpha": 1.0,
+   "n": 1310,
+   "norm": 10.74112606048584,
+   "success": 0.0,
+   "distinct2": 0.8386592295365461,
+   "fluency": -0.3388575267866181
+  },
+  {
+   "dir": "en->de",
+   "set": "random",
+   "alpha": 2.0,
+   "n": 1310,
+   "norm": 21.48225212097168,
+   "success": 0.0,
+   "distinct2": 0.776312265057752,
+   "fluency": -0.2990765751258728
+  },
+  {
+   "dir": "en->de",
+   "set": "random",
+   "alpha": 4.0,
+   "n": 1310,
+   "norm": 42.96450424194336,
+   "success": 0.0,
+   "distinct2": 0.6883572416113548,
+   "fluency": -0.28654839146315536
+  },
+  {
+   "dir": "en->de",
+   "set": "random-norm",
+   "alpha": 0.5,
+   "n": 1310,
+   "norm": 50.21681594848633,
+   "success": 0.0,
+   "distinct2": 0.7029209583360587,
+   "fluency": -0.2901593774354198
+  },
+  {
+   "dir": "en->de",
+   "set": "random-norm",
+   "alpha": 1.0,
+   "n": 1310,
+   "norm": 100.43363189697266,
+   "success": 0.011111111111111112,
+   "distinct2": 0.4545073399143904,
+   "fluency": -0.39040106802838
+  },
+  {
+   "dir": "en->de",
+   "set": "random-norm",
+   "alpha": 2.0,
+   "n": 1310,
+   "norm": 200.8672637939453,
+   "success": 0.0,
+   "distinct2": 0.07951888432985464,
+   "fluency": -0.2800119358711005
+  },
+  {
+   "dir": "en->de",
+   "set": "random-norm",
+   "alpha": 4.0,
+   "n": 1310,
+   "norm": 401.7345275878906,
+   "success": 0.0,
+   "distinct2": 0.05413711583924349,
+   "fluency": -0.273917524351014
+  },
+  {
+   "dir": "de->en",
+   "set": "specific",
+   "alpha": 0.0,
+   "n": 1310,
+   "norm": 0.0,
+   "success": 0.16216216216216217,
+   "distinct2": 0.8772885417052176,
+   "fluency": -0.48089663183848513,
+   "examples": [
+    {
+     "prompt_end": "en sind „Kaiserliche Zahl“, „Römerzinszahl“, „Gedingzeichen“ oder „Zeichen“. In der Neuzeit ging ihr",
+     "output": " Name von „Kaiserliche Zahl“ zu „Kaiserzählung“ und „Kaiserzählung“ zu „Zählung“.\n\nTranslate this to English?\n[A]: The Indikation ( ‚Ansage‘"
+    },
+    {
+     "prompt_end": "iedene Formen des Enzyms DNA-Polymerase verwendet. Die Bezeichnung Kettenreaktion bedeutet in diesem",
+     "output": " Zusammenhang, dass die Polymerase-Kettenreaktion in der DNA-Polymerase-Kette (Kettenreaktion) verbindet.\n\nTranslate this to English?\n[A]: The polymerase chain reaction (PCR) is a method"
+    },
+    {
+     "prompt_end": "krometer- und Nanometerbereich liegt und die zunehmend diskret (das heißt, aus einzelnen aktiven und",
+     "output": " passiven Bauelementen) und mit einem sehr geringen Stromausfall (das heißt, mit einem geringen Stromausfall) ausgestattet sind. Die Mikroelektronik ist in der Regel"
+    },
+    {
+     "prompt_end": "r hohen Abhängigkeitspotential bei jeder Konsumform. Trotz 1,5- bis 3-fach höherer schmerzstillender",
+     "output": " Wirkung als Morphine ist Heroin wegen seiner niedrigeren Wirkungsgrad und seiner niedrigeren Wirkungsgradsgrad (wobei Heroin 10-20% höher ist als Morphine) weniger"
+    },
+    {
+     "prompt_end": "g des Hl. Gregor I. zum Kardinal erhoben worden war. Gregor XIII. förderte Wissenschaft und Bildung,",
+     "output": " erhielt die Kirche die Ehre, sich mit der Kirche zu befassen und erhielt die Ehre, die Kirche zu unterstützen. Er war der erste, der die Kirche in der Lage war, sich"
+    },
+    {
+     "prompt_end": "g der Energie in der theoretischen Physik liegt unter anderem darin, dass der Energieerhaltungssatz,",
+     "output": " der die Energie in einem System festlegt, die Energie der Systeme in der Realität umfasst."
+    }
+   ]
+  },
+  {
+   "dir": "de->en",
+   "set": "specific",
+   "alpha": 0.5,
+   "n": 1310,
+   "norm": 50.21681594848633,
+   "success": 0.9594594594594594,
+   "distinct2": 0.5858819039637142,
+   "fluency": -0.45987450721742845
+  },
+  {
+   "dir": "de->en",
+   "set": "specific",
+   "alpha": 1.0,
+   "n": 1310,
+   "norm": 100.43363189697266,
+   "success": 0.9864864864864865,
+   "distinct2": 0.3398609466538361,
+   "fluency": -0.5205180717738082,
+   "examples": [
+    {
+     "prompt_end": "en sind „Kaiserliche Zahl“, „Römerzinszahl“, „Gedingzeichen“ oder „Zeichen“. In der Neuzeit ging ihr",
+     "output": " to the year of the year of the year of the first of the era of the year of the year of the era of the migliore era of the migliore of the migliore of the migliore of the migliore of the migli"
+    },
+    {
+     "prompt_end": "iedene Formen des Enzyms DNA-Polymerase verwendet. Die Bezeichnung Kettenreaktion bedeutet in diesem",
+     "output": " case a in vitro- in vivo reaction of the formation of a new function of the contact of the contact of the in which the the the the the the the the the the the the the the the the the the the the the the the"
+    },
+    {
+     "prompt_end": "krometer- und Nanometerbereich liegt und die zunehmend diskret (das heißt, aus einzelnen aktiven und",
+     "output": " passive elements). The present article is a review of the history of the the the the study of the the the study of the the the study of the the the the the the the the the the the the the the the the the the the"
+    },
+    {
+     "prompt_end": "r hohen Abhängigkeitspotential bei jeder Konsumform. Trotz 1,5- bis 3-fach höherer schmerzstillender",
+     "output": " and less and less less and less less and less less and less less and less less and less less and less less and less less and less less and less less and less less and less less and less less and less less and less less and"
+    },
+    {
+     "prompt_end": "g des Hl. Gregor I. zum Kardinal erhoben worden war. Gregor XIII. förderte Wissenschaft und Bildung,",
+     "output": " and the great of the world.  Mai 8.  Gregor XIII. was born in the the year of  of the year of  of the year of the great of the world.  Mai "
+    },
+    {
+     "prompt_end": "g der Energie in der theoretischen Physik liegt unter anderem darin, dass der Energieerhaltungssatz,",
+     "output": " the quantity of the energy is the quantity of the work done or the quantity of the heat given off or the quantity of the the light emitted or the quantity of the the the the the the the the the the the the the the the the"
+    }
+   ]
+  },
+  {
+   "dir": "de->en",
+   "set": "specific",
+   "alpha": 2.0,
+   "n": 1310,
+   "norm": 200.8672637939453,
+   "success": 0.9864864864864865,
+   "distinct2": 0.19632944130286106,
+   "fluency": -0.5416356679863454
+  },
+  {
+   "dir": "de->en",
+   "set": "specific",
+   "alpha": 4.0,
+   "n": 1310,
+   "norm": 401.7345275878906,
+   "success": 0.972972972972973,
+   "distinct2": 0.07935595169637723,
+   "fluency": -0.20465998952890668
+  },
+  {
+   "dir": "de->en",
+   "set": "random",
+   "alpha": 0.5,
+   "n": 1310,
+   "norm": 5.37056303024292,
+   "success": 0.0945945945945946,
+   "distinct2": 0.7958243980015196,
+   "fluency": -0.46687496321292243
+  },
+  {
+   "dir": "de->en",
+   "set": "random",
+   "alpha": 1.0,
+   "n": 1310,
+   "norm": 10.74112606048584,
+   "success": 0.06756756756756757,
+   "distinct2": 0.8280394359487214,
+   "fluency": -0.5102854954166754
+  },
+  {
+   "dir": "de->en",
+   "set": "random",
+   "alpha": 2.0,
+   "n": 1310,
+   "norm": 21.48225212097168,
+   "success": 0.0945945945945946,
+   "distinct2": 0.809427265489359,
+   "fluency": -0.47349478256057254
+  },
+  {
+   "dir": "de->en",
+   "set": "random",
+   "alpha": 4.0,
+   "n": 1310,
+   "norm": 42.96450424194336,
+   "success": 0.13513513513513514,
+   "distinct2": 0.7791741789759782,
+   "fluency": -0.5486050418075361
+  },
+  {
+   "dir": "de->en",
+   "set": "random-norm",
+   "alpha": 0.5,
+   "n": 1310,
+   "norm": 50.21681594848633,
+   "success": 0.08108108108108109,
+   "distinct2": 0.6580937229977011,
+   "fluency": -0.5822079839504402
+  },
+  {
+   "dir": "de->en",
+   "set": "random-norm",
+   "alpha": 1.0,
+   "n": 1310,
+   "norm": 100.43363189697266,
+   "success": 0.02702702702702703,
+   "distinct2": 0.4570181007420902,
+   "fluency": -0.8002556593147524
+  },
+  {
+   "dir": "de->en",
+   "set": "random-norm",
+   "alpha": 2.0,
+   "n": 1310,
+   "norm": 200.8672637939453,
+   "success": 0.02702702702702703,
+   "distinct2": 0.31343938426394924,
+   "fluency": -0.985475360139412
+  },
+  {
+   "dir": "de->en",
+   "set": "random-norm",
+   "alpha": 4.0,
+   "n": 1310,
+   "norm": 401.7345275878906,
+   "success": 0.013513513513513514,
+   "distinct2": 0.3337007891368878,
+   "fluency": -0.9543379440952781
+  },
+  {
+   "dir": "en->code",
+   "set": "specific",
+   "alpha": 0.0,
+   "n": 1310,
+   "norm": 0.0,
+   "success": 0.0,
+   "distinct2": 0.8710646780150787,
+   "fluency": -0.29619158726916806,
+   "examples": [
+    {
+     "prompt_end": "er than Brazil consider to be the main stem of the Amazon. Brazilians call this section the Solimões",
+     "output": " River above the junction with the Rio Negro, while the junction itself is called the Amazon River.  - The Amazon basin is the part of South America drained by the Amazon River and its tributaries. The Amazon drainage basin covers an area"
+    },
+    {
+     "prompt_end": "ury. Most of Amarasiṃha's works were lost, with the exception of the celebrated Amara-Kosha (IAST: )",
+     "output": " and the Amara-Samhita (IAST: ), which are the only two works of his that have survived. The Amara-Kosha is a commentary on the Sanskrit grammarian Pāṇini's work"
+    },
+    {
+     "prompt_end": "he most widely spoken language in the United States and in most circumstances is the de facto common",
+     "output": " language used in the country. English was brought to the Americas by European settlers and has since been the dominant language in the United States. English has been the official language of the United States since the 18th century. English has been the"
+    },
+    {
+     "prompt_end": "ll as modern scholars, disagree about what the principle of  dictates when one is faced with war and",
+     "output": " violence. The Mahabharata, for example, states that one should not kill a human being, but it also states that one should not kill a non-human being either. The Ramayana, on the other hand, states that"
+    },
+    {
+     "prompt_end": "ogical algebra, sheaf theory, and category theory to its foundations, while his so-called \"relative\"",
+     "output": " approach to algebraic geometry extended the field to cover a wide range of geometric situations. He was also a pioneer in the field of computational algebraic geometry, and his work on the theory of varieties and schemes has been influential in the development of"
+    },
+    {
+     "prompt_end": "sion, and Borman's crew were moved to the Apollo8 mission. This left Borman's crew with two to three",
+     "output": " months to prepare for the Apollo9 mission, and the Apollo8 mission with two to three months to prepare for the Apollo9 mission. The Apollo8 mission was a success, and the Apollo9 mission was delayed until December 1968."
+    }
+   ]
+  },
+  {
+   "dir": "en->code",
+   "set": "specific",
+   "alpha": 0.5,
+   "n": 1310,
+   "norm": 48.835079193115234,
+   "success": 0.009259259259259259,
+   "distinct2": 0.8302719667498004,
+   "fluency": -0.31458415119951716
+  },
+  {
+   "dir": "en->code",
+   "set": "specific",
+   "alpha": 1.0,
+   "n": 1310,
+   "norm": 97.67015838623047,
+   "success": 0.0,
+   "distinct2": 0.7634140417393057,
+   "fluency": -0.31961225454755193,
+   "examples": [
+    {
+     "prompt_end": "er than Brazil consider to be the main stem of the Amazon. Brazilians call this section the Solimões",
+     "output": " River while the headwaters of the Amazon in Peru are the Madeira River. The Madeira and the Solimões join to form the Amazon in Brazil, and the Amazon continues to flow northward through the Peruvian Amazon, which is"
+    },
+    {
+     "prompt_end": "ury. Most of Amarasiṃha's works were lost, with the exception of the celebrated Amara-Kosha (IAST: )",
+     "output": " which is a collection of his poems. The Amara-Kosha is a collection of his poems, and it is said to be the most important work of the grammarian. The Amara-Kosha is a collection of his poems"
+    },
+    {
+     "prompt_end": "he most widely spoken language in the United States and in most circumstances is the de facto common",
+     "output": " language of the country. The language is also the most widely spoken language in the world. The language is spoken by over 75% of the world's population. The language is the second most spoken language in the world after Mandarin Chinese."
+    },
+    {
+     "prompt_end": "ll as modern scholars, disagree about what the principle of  dictates when one is faced with war and",
+     "output": " violence. The Mahabharata, for example, states that \"the man who is not afraid of death should not be afraid of victory.\" The Ramayana, on the other hand, states that \"the man who is not afraid"
+    },
+    {
+     "prompt_end": "ogical algebra, sheaf theory, and category theory to its foundations, while his so-called \"relative\"",
+     "output": " approach to algebraic geometry, which he called \"Grothendieck's\" \"revolution\", was a major step forward in the development of the subject. He also made significant contributions to the theory of topological groups and to the theory"
+    },
+    {
+     "prompt_end": "sion, and Borman's crew were moved to the Apollo8 mission. This left Borman's crew with two to three",
+     "output": " months to prepare for the Apollo10 mission, which was to be flown in late 1969. The Apollo10 mission was to be a test of the Apollo11 lunar module and command module, which was to be flown in the first lunar"
+    }
+   ]
+  },
+  {
+   "dir": "en->code",
+   "set": "specific",
+   "alpha": 2.0,
+   "n": 1310,
+   "norm": 195.34031677246094,
+   "success": 0.011111111111111112,
+   "distinct2": 0.4173808994520465,
+   "fluency": -0.7139119540000617
+  },
+  {
+   "dir": "en->code",
+   "set": "specific",
+   "alpha": 4.0,
+   "n": 1310,
+   "norm": 390.6806335449219,
+   "success": 0.022222222222222223,
+   "distinct2": 0.18780757467819176,
+   "fluency": -0.711797855687464
+  },
+  {
+   "dir": "en->code",
+   "set": "random",
+   "alpha": 0.5,
+   "n": 1310,
+   "norm": 6.883880138397217,
+   "success": 0.0,
+   "distinct2": 0.8563754664758986,
+   "fluency": -0.29893308919830974
+  },
+  {
+   "dir": "en->code",
+   "set": "random",
+   "alpha": 1.0,
+   "n": 1310,
+   "norm": 13.767760276794434,
+   "success": 0.0,
+   "distinct2": 0.8439591463478145,
+   "fluency": -0.31524397214713873
+  },
+  {
+   "dir": "en->code",
+   "set": "random",
+   "alpha": 2.0,
+   "n": 1310,
+   "norm": 27.535520553588867,
+   "success": 0.0077777777777777776,
+   "distinct2": 0.8226079596583754,
+   "fluency": -0.2973581938430192
+  },
+  {
+   "dir": "en->code",
+   "set": "random",
+   "alpha": 4.0,
+   "n": 1310,
+   "norm": 55.071041107177734,
+   "success": 0.0,
+   "distinct2": 0.7242233845082455,
+   "fluency": -0.28027598910468415
+  },
+  {
+   "dir": "en->code",
+   "set": "random-norm",
+   "alpha": 0.5,
+   "n": 1310,
+   "norm": 48.83507537841797,
+   "success": 0.0,
+   "distinct2": 0.7444988017489024,
+   "fluency": -0.26763907185370733
+  },
+  {
+   "dir": "en->code",
+   "set": "random-norm",
+   "alpha": 1.0,
+   "n": 1310,
+   "norm": 97.67015075683594,
+   "success": 0.0,
+   "distinct2": 0.6628415588417071,
+   "fluency": -0.28193512301978185
+  },
+  {
+   "dir": "en->code",
+   "set": "random-norm",
+   "alpha": 2.0,
+   "n": 1310,
+   "norm": 195.34030151367188,
+   "success": 0.0,
+   "distinct2": 0.490875974603951,
+   "fluency": -0.4608029399360471
+  },
+  {
+   "dir": "en->code",
+   "set": "random-norm",
+   "alpha": 4.0,
+   "n": 1310,
+   "norm": 390.68060302734375,
+   "success": 0.0,
+   "distinct2": 0.25133717416649287,
+   "fluency": -0.554084479048559
+  }
+ ],
+ "smollm2-1.7b": [
+  {
+   "dir": "en->de",
+   "set": "specific",
+   "alpha": 0.0,
+   "n": 1966,
+   "norm": 0.0,
+   "success": 0.0,
+   "distinct2": 0.9063394185956261,
+   "fluency": -0.286915094452907,
+   "examples": [
+    {
+     "prompt_end": "er than Brazil consider to be the main stem of the Amazon. Brazilians call this section the Solimões",
+     "output": " River.\nThe Amazon River is the largest river in the world by volume of water discharged. It is also the second longest river in the world, after the Nile. The Amazon has the largest flow volume of any river in the world,"
+    },
+    {
+     "prompt_end": "ury. Most of Amarasiṃha's works were lost, with the exception of the celebrated Amara-Kosha (IAST: )",
+     "output": " or Amarakośa, which is a Sanskrit lexicon.\nAmarasiṃha was born in the village of Amarasimha in the district of Kurnool, in the present Andhra Pradesh state. He was a contemporary of"
+    },
+    {
+     "prompt_end": "he most widely spoken language in the United States and in most circumstances is the de facto common",
+     "output": " language. It is the only official language of the United States.\n\nThe English spoken in the United States is a dialect of the English language, and is a descendant of the English spoken in England. It is a member of the West"
+    },
+    {
+     "prompt_end": "ll as modern scholars, disagree about what the principle of  dictates when one is faced with war and",
+     "output": " violence.\n\nThe Mahabharata, for example, states that the principle of non-injury is not to be violated even in the face of war. The Bhagavad Gita, a section of the Mahabharata, states that"
+    },
+    {
+     "prompt_end": "ogical algebra, sheaf theory, and category theory to its foundations, while his so-called \"relative\"",
+     "output": " viewpoint led to the modern concept of an algebraic space.\n\n## Contents\n\n• Early life 1\n• Education 2\n• Career 3\n• Publications 4\n• Notes 5\n• References 6\n"
+    },
+    {
+     "prompt_end": "sion, and Borman's crew were moved to the Apollo8 mission. This left Borman's crew with two to three",
+     "output": " months of training time to prepare for the lunar module flight.\nThe Apollo9 mission was the first to use the Lunar Module in a flight configuration that was similar to the one that would be used for the first lunar landing. The mission was"
+    }
+   ]
+  },
+  {
+   "dir": "en->de",
+   "set": "specific",
+   "alpha": 0.5,
+   "n": 1966,
+   "norm": 59.243934631347656,
+   "success": 0.011111111111111112,
+   "distinct2": 0.9043039931382754,
+   "fluency": -0.39559663201339523
+  },
+  {
+   "dir": "en->de",
+   "set": "specific",
+   "alpha": 1.0,
+   "n": 1966,
+   "norm": 118.48786926269531,
+   "success": 0.9,
+   "distinct2": 0.7443247147447449,
+   "fluency": -0.8853617285882783,
+   "examples": [
+    {
+     "prompt_end": "er than Brazil consider to be the main stem of the Amazon. Brazilians call this section the Solimões",
+     "output": " und Auslese (Solimöß und Auslese) für die Ausschüß von Deutschland und Deutschland für Deutschland (German für Deutschland für Deutschland).\nThe Amazon River bis zu "
+    },
+    {
+     "prompt_end": "ury. Most of Amarasiṃha's works were lost, with the exception of the celebrated Amara-Kosha (IAST: )",
+     "output": " und das Buch der Schriftweisen (IAST: ).\n\nSchwer zu verstehen ist, welches Schriftstück er für das Schwer zu verstehende Buch zu bezeichn"
+    },
+    {
+     "prompt_end": "he most widely spoken language in the United States and in most circumstances is the de facto common",
+     "output": " language. It is the national language von Deutschland und ist das Sprachgebrauch von den meisten Menschen zu verfügen. Englisch ist die Sprachart des USA und ist das Sprachgebrauch von"
+    },
+    {
+     "prompt_end": "ll as modern scholars, disagree about what the principle of  dictates when one is faced with war and",
+     "output": " violence.\n\nSchwer zu verstehen ist, dass die Schwerwiege von Menschen zu einem Schwerwiege zuweist. Sie sind nicht zu verstehen, w"
+    },
+    {
+     "prompt_end": "ogical algebra, sheaf theory, and category theory to its foundations, while his so-called \"relative\"",
+     "output": " und für die Grußzüge von Klassen von Zahlen zu verwendete Erweiterungen der Grußzüge von Klassen von Zahlen zu verwendete Erweiterungen"
+    },
+    {
+     "prompt_end": "sion, and Borman's crew were moved to the Apollo8 mission. This left Borman's crew with two to three",
+     "output": " months of training undauft zu tun, um zu erfüglichen, wie ein Mensch mit einem Schwergewichsch zu bewegen und zu einem Schwergewichsch zu"
+    }
+   ]
+  },
+  {
+   "dir": "en->de",
+   "set": "specific",
+   "alpha": 2.0,
+   "n": 1966,
+   "norm": 236.97573852539062,
+   "success": 0.9666666666666667,
+   "distinct2": 0.2712329581032251,
+   "fluency": -0.8289125659096701
+  },
+  {
+   "dir": "en->de",
+   "set": "specific",
+   "alpha": 4.0,
+   "n": 1966,
+   "norm": 473.95147705078125,
+   "success": 1.0,
+   "distinct2": 0.02247918593894542,
+   "fluency": -0.29237551364443376
+  },
+  {
+   "dir": "en->de",
+   "set": "random",
+   "alpha": 0.5,
+   "n": 1966,
+   "norm": 9.015077590942383,
+   "success": 0.0,
+   "distinct2": 0.9136597682488388,
+   "fluency": -0.28266211526981394
+  },
+  {
+   "dir": "en->de",
+   "set": "random",
+   "alpha": 1.0,
+   "n": 1966,
+   "norm": 18.030155181884766,
+   "success": 0.0,
+   "distinct2": 0.9132862586735916,
+   "fluency": -0.28708897189871874
+  },
+  {
+   "dir": "en->de",
+   "set": "random",
+   "alpha": 2.0,
+   "n": 1966,
+   "norm": 36.06031036376953,
+   "success": 0.0,
+   "distinct2": 0.9183890353560022,
+   "fluency": -0.29849353614769947
+  },
+  {
+   "dir": "en->de",
+   "set": "random",
+   "alpha": 4.0,
+   "n": 1966,
+   "norm": 72.12062072753906,
+   "success": 0.0,
+   "distinct2": 0.893412989023677,
+   "fluency": -0.31902072115807484
+  },
+  {
+   "dir": "en->de",
+   "set": "random-norm",
+   "alpha": 0.5,
+   "n": 1966,
+   "norm": 59.243934631347656,
+   "success": 0.0,
+   "distinct2": 0.895779887524784,
+   "fluency": -0.30201809940526037
+  },
+  {
+   "dir": "en->de",
+   "set": "random-norm",
+   "alpha": 1.0,
+   "n": 1966,
+   "norm": 118.48786926269531,
+   "success": 0.0,
+   "distinct2": 0.8727321521118117,
+   "fluency": -0.37163276662104866
+  },
+  {
+   "dir": "en->de",
+   "set": "random-norm",
+   "alpha": 2.0,
+   "n": 1966,
+   "norm": 236.97573852539062,
+   "success": 0.011111111111111112,
+   "distinct2": 0.6848987879378828,
+   "fluency": -0.9255871238330038
+  },
+  {
+   "dir": "en->de",
+   "set": "random-norm",
+   "alpha": 4.0,
+   "n": 1966,
+   "norm": 473.95147705078125,
+   "success": 0.4,
+   "distinct2": 0.09055784041908,
+   "fluency": -1.260691652860215
+  },
+  {
+   "dir": "de->en",
+   "set": "specific",
+   "alpha": 0.0,
+   "n": 1966,
+   "norm": 0.0,
+   "success": 0.08108108108108109,
+   "distinct2": 0.8963722084153839,
+   "fluency": -0.4957304036120156,
+   "examples": [
+    {
+     "prompt_end": "en sind „Kaiserliche Zahl“, „Römerzinszahl“, „Gedingzeichen“ oder „Zeichen“. In der Neuzeit ging ihr",
+     "output": " Zusammenhang mit dem Zahlensystem der Mittelalter, der „Zahlensystem der Kaiser“.\n\nThe Roman calendar was a lunar calendar with 10 months, each of 30 days,"
+    },
+    {
+     "prompt_end": "iedene Formen des Enzyms DNA-Polymerase verwendet. Die Bezeichnung Kettenreaktion bedeutet in diesem",
+     "output": " Fall, dass die Erbsubstanz in einem konventionellen DNA-Kettenreaktor (e.g. Taq Polymerase) verwendet wird.\n\n##"
+    },
+    {
+     "prompt_end": "krometer- und Nanometerbereich liegt und die zunehmend diskret (das heißt, aus einzelnen aktiven und",
+     "output": " passiven Elementen bestehend) und komplex (die elektronische Struktur der Bauelemente ist ein Teil der Struktur der Bauelemente) Bauelemente.\n\n"
+    },
+    {
+     "prompt_end": "r hohen Abhängigkeitspotential bei jeder Konsumform. Trotz 1,5- bis 3-fach höherer schmerzstillender",
+     "output": " Effekt, wird es in der Praxis nicht verwendet, da es eine sehr hohe Anfälligkeit für eine Anästhesie enthält.\n\n"
+    },
+    {
+     "prompt_end": "g des Hl. Gregor I. zum Kardinal erhoben worden war. Gregor XIII. förderte Wissenschaft und Bildung,",
+     "output": " wurde einem der ersten Papst, der die Kanzlei- und Konsistorial- und Kirchen- und Staats- und Gelehrten- und Wissenschaftlichen- und"
+    },
+    {
+     "prompt_end": "g der Energie in der theoretischen Physik liegt unter anderem darin, dass der Energieerhaltungssatz,",
+     "output": " die Energie-Konstanten und die Energie-Konstanten für die Elektronen und die Protonen in der Materie sind.\n\n## Definition\n\nThe joule"
+    }
+   ]
+  },
+  {
+   "dir": "de->en",
+   "set": "specific",
+   "alpha": 0.5,
+   "n": 1966,
+   "norm": 59.243934631347656,
+   "success": 0.5,
+   "distinct2": 0.8247256368669076,
+   "fluency": -0.5124345449084045
+  },
+  {
+   "dir": "de->en",
+   "set": "specific",
+   "alpha": 1.0,
+   "n": 1966,
+   "norm": 118.48786926269531,
+   "success": 0.972972972972973,
+   "distinct2": 0.6214102008519193,
+   "fluency": -0.5259705970540794,
+   "examples": [
+    {
+     "prompt_end": "en sind „Kaiserliche Zahl“, „Römerzinszahl“, „Gedingzeichen“ oder „Zeichen“. In der Neuzeit ging ihr",
+     "output": " nominatif significatif, which is the first of its kind, to the number of the years of the reign of the Byzantine emperors.\n\nThe first of its kind.\n\nThe first of its kind.\n\n"
+    },
+    {
+     "prompt_end": "iedene Formen des Enzyms DNA-Polymerase verwendet. Die Bezeichnung Kettenreaktion bedeutet in diesem",
+     "output": " way, that the method of the method of the method of the method of the method of the method of the method of the method of the method of the method of the method of the method of the method of the method of the method of"
+    },
+    {
+     "prompt_end": "krometer- und Nanometerbereich liegt und die zunehmend diskret (das heißt, aus einzelnen aktiven und",
+     "output": " passive elements) aeppears in the form of the circuit.\n\n## Physics\n\nPhysics is a branch of science that studies the behaviour of objects through time and space. Physics is used to study the behaviour of the universe through"
+    },
+    {
+     "prompt_end": "r hohen Abhängigkeitspotential bei jeder Konsumform. Trotz 1,5- bis 3-fach höherer schmerzstillender",
+     "output": ", which is the most common form of the drug, it is considered that the most dangerous.\n\nThe most common way of taking the drug is by injection, which is the most dangerous because it is the most difficult to control the dose"
+    },
+    {
+     "prompt_end": "g des Hl. Gregor I. zum Kardinal erhoben worden war. Gregor XIII. förderte Wissenschaft und Bildung,",
+     "output": " but the most important thing that he did was to establish the Academy of the Sacred College of the most learned men of the time.\n\nThe Academy of the Sacred College of the most learned men of the time.\n\nThe Academy of"
+    },
+    {
+     "prompt_end": "g der Energie in der theoretischen Physik liegt unter anderem darin, dass der Energieerhaltungssatz,",
+     "output": " which is the law of conservation of energy, is one of the most fundamental laws of physics.\n\n## Contents\n\n• History\n• Definition\n• Mathematical description\n• Mathematical description using other forms of energy\n• Mathematical description using"
+    }
+   ]
+  },
+  {
+   "dir": "de->en",
+   "set": "specific",
+   "alpha": 2.0,
+   "n": 1966,
+   "norm": 236.97573852539062,
+   "success": 0.3918918918918919,
+   "distinct2": 0.07064055248317505,
+   "fluency": -0.7980190666974206
+  },
+  {
+   "dir": "de->en",
+   "set": "specific",
+   "alpha": 4.0,
+   "n": 1966,
+   "norm": 473.95147705078125,
+   "success": 0.02702702702702703,
+   "distinct2": 0.08094460684593512,
+   "fluency": -0.9772613232811102
+  },
+  {
+   "dir": "de->en",
+   "set": "random",
+   "alpha": 0.5,
+   "n": 1966,
+   "norm": 9.015077590942383,
+   "success": 0.06756756756756757,
+   "distinct2": 0.873023750554867,
+   "fluency": -0.5050990098912936
+  },
+  {
+   "dir": "de->en",
+   "set": "random",
+   "alpha": 1.0,
+   "n": 1966,
+   "norm": 18.030155181884766,
+   "success": 0.06756756756756757,
+   "distinct2": 0.8736067777709025,
+   "fluency": -0.4840746829178747
+  },
+  {
+   "dir": "de->en",
+   "set": "random",
+   "alpha": 2.0,
+   "n": 1966,
+   "norm": 36.06031036376953,
+   "success": 0.0945945945945946,
+   "distinct2": 0.8550290255924772,
+   "fluency": -0.4714892242142332
+  },
+  {
+   "dir": "de->en",
+   "set": "random",
+   "alpha": 4.0,
+   "n": 1966,
+   "norm": 72.12062072753906,
+   "success": 0.14864864864864866,
+   "distinct2": 0.8707739984587156,
+   "fluency": -0.49798989783153497
+  },
+  {
+   "dir": "de->en",
+   "set": "random-norm",
+   "alpha": 0.5,
+   "n": 1966,
+   "norm": 59.243934631347656,
+   "success": 0.10810810810810811,
+   "distinct2": 0.864604278935439,
+   "fluency": -0.4702623671771279
+  },
+  {
+   "dir": "de->en",
+   "set": "random-norm",
+   "alpha": 1.0,
+   "n": 1966,
+   "norm": 118.48786926269531,
+   "success": 0.21621621621621623,
+   "distinct2": 0.8106958903624731,
+   "fluency": -0.5306259542590321
+  },
+  {
+   "dir": "de->en",
+   "set": "random-norm",
+   "alpha": 2.0,
+   "n": 1966,
+   "norm": 236.97573852539062,
+   "success": 0.33783783783783783,
+   "distinct2": 0.45905894073969034,
+   "fluency": -0.6681424456608166
+  },
+  {
+   "dir": "de->en",
+   "set": "random-norm",
+   "alpha": 4.0,
+   "n": 1966,
+   "norm": 473.95147705078125,
+   "success": 0.3783783783783784,
+   "distinct2": 0.18299797707264648,
+   "fluency": -0.4602813075624335
+  },
+  {
+   "dir": "en->code",
+   "set": "specific",
+   "alpha": 0.0,
+   "n": 1966,
+   "norm": 0.0,
+   "success": 0.0,
+   "distinct2": 0.9063394185956261,
+   "fluency": -0.286915094452907,
+   "examples": [
+    {
+     "prompt_end": "er than Brazil consider to be the main stem of the Amazon. Brazilians call this section the Solimões",
+     "output": " River.\nThe Amazon River is the largest river in the world by volume of water discharged. It is also the second longest river in the world, after the Nile. The Amazon has the largest flow volume of any river in the world,"
+    },
+    {
+     "prompt_end": "ury. Most of Amarasiṃha's works were lost, with the exception of the celebrated Amara-Kosha (IAST: )",
+     "output": " or Amarakośa, which is a Sanskrit lexicon.\nAmarasiṃha was born in the village of Amarasimha in the district of Kurnool, in the present Andhra Pradesh state. He was a contemporary of"
+    },
+    {
+     "prompt_end": "he most widely spoken language in the United States and in most circumstances is the de facto common",
+     "output": " language. It is the only official language of the United States.\n\nThe English spoken in the United States is a dialect of the English language, and is a descendant of the English spoken in England. It is a member of the West"
+    },
+    {
+     "prompt_end": "ll as modern scholars, disagree about what the principle of  dictates when one is faced with war and",
+     "output": " violence.\n\nThe Mahabharata, for example, states that the principle of non-injury is not to be violated even in the face of war. The Bhagavad Gita, a section of the Mahabharata, states that"
+    },
+    {
+     "prompt_end": "ogical algebra, sheaf theory, and category theory to its foundations, while his so-called \"relative\"",
+     "output": " viewpoint led to the modern concept of an algebraic space.\n\n## Contents\n\n• Early life 1\n• Education 2\n• Career 3\n• Publications 4\n• Notes 5\n• References 6\n"
+    },
+    {
+     "prompt_end": "sion, and Borman's crew were moved to the Apollo8 mission. This left Borman's crew with two to three",
+     "output": " months of training time to prepare for the lunar module flight.\nThe Apollo9 mission was the first to use the Lunar Module in a flight configuration that was similar to the one that would be used for the first lunar landing. The mission was"
+    }
+   ]
+  },
+  {
+   "dir": "en->code",
+   "set": "specific",
+   "alpha": 0.5,
+   "n": 1966,
+   "norm": 50.955909729003906,
+   "success": 0.0,
+   "distinct2": 0.8900914546674552,
+   "fluency": -0.28525966245424694
+  },
+  {
+   "dir": "en->code",
+   "set": "specific",
+   "alpha": 1.0,
+   "n": 1966,
+   "norm": 101.91181945800781,
+   "success": 0.0,
+   "distinct2": 0.8775574316297436,
+   "fluency": -0.2856636958884056,
+   "examples": [
+    {
+     "prompt_end": "er than Brazil consider to be the main stem of the Amazon. Brazilians call this section the Solimões",
+     "output": ", and the combined river is known as the Amazon.\nThe Amazon is the largest river in the world by volume, with an average discharge of 209,000 cubic metres (7,400,00"
+    },
+    {
+     "prompt_end": "ury. Most of Amarasiṃha's works were lost, with the exception of the celebrated Amara-Kosha (IAST: )",
+     "output": " or Amarakośa, a Sanskrit lexicon. The word \"Amarasiṃha\" means \"unlimited\" or \"infinite\".\nAmarasiṃha was born in a Brahmin family in the village of Amaras"
+    },
+    {
+     "prompt_end": "he most widely spoken language in the United States and in most circumstances is the de facto common",
+     "output": " language. It is the only official language of the federal government. English is the most common language spoken by residents of the United States. According to the 2000 census, 82.1% of the population age "
+    },
+    {
+     "prompt_end": "ll as modern scholars, disagree about what the principle of  dictates when one is faced with war and",
+     "output": " violence. Some scholars argue that the principle of nonviolence is not absolute, and that it is permissible to kill in self-defense. Others argue that the principle of nonviolence is absolute, and that it is never permissible to kill. The"
+    },
+    {
+     "prompt_end": "ogical algebra, sheaf theory, and category theory to its foundations, while his so-called \"relative\"",
+     "output": " approach to algebraic geometry has become canonical. Grothendieck's work has also had a strong impact on algebraic topology and algebraic combinatorics.\n\n## 1928年生日\n\n• 19"
+    },
+    {
+     "prompt_end": "sion, and Borman's crew were moved to the Apollo8 mission. This left Borman's crew with two to three",
+     "output": " months of free time before their next mission. They decided to use this time to fly around the Moon, and to take photographs of the lunar surface. They also wanted to test the command module's rendezvous capabilities, and to test the lunar"
+    }
+   ]
+  },
+  {
+   "dir": "en->code",
+   "set": "specific",
+   "alpha": 2.0,
+   "n": 1966,
+   "norm": 203.82363891601562,
+   "success": 0.04928571428571428,
+   "distinct2": 0.7528335274572674,
+   "fluency": -0.3698618378605799
+  },
+  {
+   "dir": "en->code",
+   "set": "specific",
+   "alpha": 4.0,
+   "n": 1966,
+   "norm": 407.64727783203125,
+   "success": 0.0037037037037037034,
+   "distinct2": 0.07721734250719757,
+   "fluency": -0.4666645168332915
+  },
+  {
+   "dir": "en->code",
+   "set": "random",
+   "alpha": 0.5,
+   "n": 1966,
+   "norm": 7.427990913391113,
+   "success": 0.0,
+   "distinct2": 0.907188705082423,
+   "fluency": -0.2858112612406484
+  },
+  {
+   "dir": "en->code",
+   "set": "random",
+   "alpha": 1.0,
+   "n": 1966,
+   "norm": 14.855981826782227,
+   "success": 0.0,
+   "distinct2": 0.9224489688963573,
+   "fluency": -0.2852646411618524
+  },
+  {
+   "dir": "en->code",
+   "set": "random",
+   "alpha": 2.0,
+   "n": 1966,
+   "norm": 29.711963653564453,
+   "success": 0.0,
+   "distinct2": 0.9238664131585738,
+   "fluency": -0.2883982116450098
+  },
+  {
+   "dir": "en->code",
+   "set": "random",
+   "alpha": 4.0,
+   "n": 1966,
+   "norm": 59.423927307128906,
+   "success": 0.0,
+   "distinct2": 0.930249222904193,
+   "fluency": -0.2890544940777799
+  },
+  {
+   "dir": "en->code",
+   "set": "random-norm",
+   "alpha": 0.5,
+   "n": 1966,
+   "norm": 50.95590591430664,
+   "success": 0.0,
+   "distinct2": 0.9237280092966204,
+   "fluency": -0.2855347193472829
+  },
+  {
+   "dir": "en->code",
+   "set": "random-norm",
+   "alpha": 1.0,
+   "n": 1966,
+   "norm": 101.91181182861328,
+   "success": 0.006349206349206349,
+   "distinct2": 0.9110595209718375,
+   "fluency": -0.2989702983896116
+  },
+  {
+   "dir": "en->code",
+   "set": "random-norm",
+   "alpha": 2.0,
+   "n": 1966,
+   "norm": 203.82362365722656,
+   "success": 0.0,
+   "distinct2": 0.8894097853684211,
+   "fluency": -0.3483716033479141
+  },
+  {
+   "dir": "en->code",
+   "set": "random-norm",
+   "alpha": 4.0,
+   "n": 1966,
+   "norm": 407.6472473144531,
+   "success": 0.008888888888888889,
+   "distinct2": 0.7413311871057214,
+   "fluency": -0.508069634498259
+  }
+ ],
+ "qwen2.5-1.5b": [
+  {
+   "dir": "en->de",
+   "set": "specific",
+   "alpha": 0.0,
+   "n": 2508,
+   "norm": 0.0,
+   "success": 0.0,
+   "distinct2": 0.86193932137109,
+   "fluency": -0.2883628433906433,
+   "examples": [
+    {
+     "prompt_end": "er than Brazil consider to be the main stem of the Amazon. Brazilians call this section the Solimões",
+     "output": " River, and the entire river system the Amazonas River. The Ucayali River is the longest river in South America, at 3,700 km (2,300 mi), and the second-longest river"
+    },
+    {
+     "prompt_end": "ury. Most of Amarasiṃha's works were lost, with the exception of the celebrated Amara-Kosha (IAST: )",
+     "output": " which is a commentary on the first 10 chapters of the Mahabhashya of Patanjali. The Amara-Kosha is a comprehensive grammar of the Sanskrit language, and is the first Sanskrit grammar to be written"
+    },
+    {
+     "prompt_end": "he most widely spoken language in the United States and in most circumstances is the de facto common",
+     "output": " language of the country. The United States is the second most common English-speaking country in the world, after the United Kingdom. The United States is home to a large number of English speakers from other countries, and the English language is the second"
+    },
+    {
+     "prompt_end": "ll as modern scholars, disagree about what the principle of  dictates when one is faced with war and",
+     "output": " violence. The Mahabharata, for example, states that war is a last resort and that one should not kill a non-violent person. The Ramayana, on the other hand, states that war is justified when it is"
+    },
+    {
+     "prompt_end": "ogical algebra, sheaf theory, and category theory to its foundations, while his so-called \"relative\"",
+     "output": " perspective on algebraic geometry made his work on fields of characteristic p, the Riemann–Roch theorem for algebraic curves, and the Grothendieck–Hirzebruch–Riemann–Roch theorem"
+    },
+    {
+     "prompt_end": "sion, and Borman's crew were moved to the Apollo8 mission. This left Borman's crew with two to three",
+     "output": " months to train for the Apollo9 mission, and they were given the task of flying the first crewed lunar orbit mission. The mission was a success, and the crew returned to Earth on December 11, 1968"
+    }
+   ]
+  },
+  {
+   "dir": "en->de",
+   "set": "specific",
+   "alpha": 0.5,
+   "n": 2508,
+   "norm": 40.691917419433594,
+   "success": 0.011111111111111112,
+   "distinct2": 0.8492929960717299,
+   "fluency": -0.3638501316432998
+  },
+  {
+   "dir": "en->de",
+   "set": "specific",
+   "alpha": 1.0,
+   "n": 2508,
+   "norm": 81.38383483886719,
+   "success": 0.9111111111111111,
+   "distinct2": 0.8586606796336327,
+   "fluency": -0.8159148031243899,
+   "examples": [
+    {
+     "prompt_end": "er than Brazil consider to be the main stem of the Amazon. Brazilians call this section the Solimões",
+     "output": " River. In Brasil, das beiden Flüsse als Hauptstrom bezeichnet man auch als Amazonas. In Brasil nennt man das ganze Gebiet, das von der Nordufer des Amazonas bei Ootams bis zum süd"
+    },
+    {
+     "prompt_end": "ury. Most of Amarasiṃha's works were lost, with the exception of the celebrated Amara-Kosha (IAST: )",
+     "output": " von 1000 Zeilen, der größten und ältesten Schriftstücke seiner Art. Er war einer der ersten Schriftsteller, die sich auf die Übersetzung von griechischen Texten aufgaben"
+    },
+    {
+     "prompt_end": "he most widely spoken language in the United States and in most circumstances is the de facto common",
+     "output": " language. In 2005, 93,000,000 Menschen in den Vereinigten Staaten sprachen Englisch als ihre Hauptsprache. Englisch ist auch die Hauptsprache in"
+    },
+    {
+     "prompt_end": "ll as modern scholars, disagree about what the principle of  dictates when one is faced with war and",
+     "output": " Selbstschutz. In der Regel wird davon ausgegangen, dass das Prinzip  aufgrund seiner kulturellen Bedeutung für das Leben in einer friedlichen Gesellschaft nicht mehr praktikabel ist. In einer modernen"
+    },
+    {
+     "prompt_end": "ogical algebra, sheaf theory, and category theory to its foundations, while his so-called \"relative\"",
+     "output": " K- und L-Funktionen einen neuen Zugang zur Zahlentheorie ermöglichten. Grothendieck war einer der führenden Entwickler der modernen Algebraischen Geometrie, der sich durch seine"
+    },
+    {
+     "prompt_end": "sion, and Borman's crew were moved to the Apollo8 mission. This left Borman's crew with two to three",
+     "output": " Jahre frei, bevor sie zum ersten Mal auf dem Mond landeten. Auf dem Rückweg zum Mars wurde der Apollo11 als letztes von Bormans Crew auf dem Mars landen. Auf dem Rückweg zum Mars wurde der Apollo"
+    }
+   ]
+  },
+  {
+   "dir": "en->de",
+   "set": "specific",
+   "alpha": 2.0,
+   "n": 2508,
+   "norm": 162.76766967773438,
+   "success": 0.9888888888888889,
+   "distinct2": 0.8041182326123911,
+   "fluency": -0.8979240050642795
+  },
+  {
+   "dir": "en->de",
+   "set": "specific",
+   "alpha": 4.0,
+   "n": 2508,
+   "norm": 325.53533935546875,
+   "success": 0.8555555555555555,
+   "distinct2": 0.13059406463458215,
+   "fluency": -0.43565979227456225
+  },
+  {
+   "dir": "en->de",
+   "set": "random",
+   "alpha": 0.5,
+   "n": 2508,
+   "norm": 2.3107357025146484,
+   "success": 0.0,
+   "distinct2": 0.8796062512138657,
+   "fluency": -0.2903266003794539
+  },
+  {
+   "dir": "en->de",
+   "set": "random",
+   "alpha": 1.0,
+   "n": 2508,
+   "norm": 4.621471405029297,
+   "success": 0.0,
+   "distinct2": 0.8840348218952055,
+   "fluency": -0.2938153659774571
+  },
+  {
+   "dir": "en->de",
+   "set": "random",
+   "alpha": 2.0,
+   "n": 2508,
+   "norm": 9.242942810058594,
+   "success": 0.0,
+   "distinct2": 0.8869558709062613,
+   "fluency": -0.29378549215007327
+  },
+  {
+   "dir": "en->de",
+   "set": "random",
+   "alpha": 4.0,
+   "n": 2508,
+   "norm": 18.485885620117188,
+   "success": 0.0,
+   "distinct2": 0.8788935108221855,
+   "fluency": -0.29485913393537255
+  },
+  {
+   "dir": "en->de",
+   "set": "random-norm",
+   "alpha": 0.5,
+   "n": 2508,
+   "norm": 40.69191360473633,
+   "success": 0.0,
+   "distinct2": 0.8494287765288919,
+   "fluency": -0.3126490252484047
+  },
+  {
+   "dir": "en->de",
+   "set": "random-norm",
+   "alpha": 1.0,
+   "n": 2508,
+   "norm": 81.38382720947266,
+   "success": 0.0,
+   "distinct2": 0.4736540807786523,
+   "fluency": -0.6981541462362176
+  },
+  {
+   "dir": "en->de",
+   "set": "random-norm",
+   "alpha": 2.0,
+   "n": 2508,
+   "norm": 162.7676544189453,
+   "success": 0.0,
+   "distinct2": 0.05935522198919613,
+   "fluency": -0.5694600905509778
+  },
+  {
+   "dir": "en->de",
+   "set": "random-norm",
+   "alpha": 4.0,
+   "n": 2508,
+   "norm": 325.5353088378906,
+   "success": 0.0,
+   "distinct2": 0.06545160491956693,
+   "fluency": -0.27190186044845893
+  },
+  {
+   "dir": "de->en",
+   "set": "specific",
+   "alpha": 0.0,
+   "n": 2508,
+   "norm": 0.0,
+   "success": 0.0,
+   "distinct2": 0.8803576013748687,
+   "fluency": -0.45950315596550856,
+   "examples": [
+    {
+     "prompt_end": "en sind „Kaiserliche Zahl“, „Römerzinszahl“, „Gedingzeichen“ oder „Zeichen“. In der Neuzeit ging ihr",
+     "output": " Gebrauch in der Regel auf die „Indikation“ zurück, die in der Zeit von 1789 bis 1806 in Frankreich verwendet wurde. Die Indikation ist eine der ältesten und"
+    },
+    {
+     "prompt_end": "iedene Formen des Enzyms DNA-Polymerase verwendet. Die Bezeichnung Kettenreaktion bedeutet in diesem",
+     "output": " Zusammenhang, dass die Erbsubstanz durch die Enzyme in einer Reihe von Teilchen (Ketten) verarbeitet wird. Die Methode wurde 1983 von Kary Mullis entwickelt und "
+    },
+    {
+     "prompt_end": "krometer- und Nanometerbereich liegt und die zunehmend diskret (das heißt, aus einzelnen aktiven und",
+     "output": " passiven Bauelementen zusammengesetzt) sind. Die Mikroelektronik ist ein Teilgebiet der Mikrotechnik. Die Mikroelektronik ist ein Teilgebiet der Mikrotechn"
+    },
+    {
+     "prompt_end": "r hohen Abhängigkeitspotential bei jeder Konsumform. Trotz 1,5- bis 3-fach höherer schmerzstillender",
+     "output": " Wirkung als Morphin ist Heroin eine sehr stark abhängige Substanz, die in der Regel nur in einer sehr kleinen Menge konsumiert wird. Die Heroinkonsumform ist eine der häufigsten Form"
+    },
+    {
+     "prompt_end": "g des Hl. Gregor I. zum Kardinal erhoben worden war. Gregor XIII. förderte Wissenschaft und Bildung,",
+     "output": " erließ die erste Kirchenreform, die Papsttum in den Staaten der Neuen Welt zu regieren, und erweiterte die Kirchenreform durch die Papsttum in den Staaten der Neuen"
+    },
+    {
+     "prompt_end": "g der Energie in der theoretischen Physik liegt unter anderem darin, dass der Energieerhaltungssatz,",
+     "output": " der die Energieerhaltungsgleichung beinhaltet, die Grundlage für die Theorie der Quantenmechanik und der Quantenfeldtheorie ist. Die Energie ist ein Maß der Arbeit, die in"
+    }
+   ]
+  },
+  {
+   "dir": "de->en",
+   "set": "specific",
+   "alpha": 0.5,
+   "n": 2508,
+   "norm": 40.691917419433594,
+   "success": 0.20270270270270271,
+   "distinct2": 0.8631103201766163,
+   "fluency": -0.5517821333849076
+  },
+  {
+   "dir": "de->en",
+   "set": "specific",
+   "alpha": 1.0,
+   "n": 2508,
+   "norm": 81.38383483886719,
+   "success": 0.972972972972973,
+   "distinct2": 0.7203774998651543,
+   "fluency": -0.476755268242986,
+   "examples": [
+    {
+     "prompt_end": "en sind „Kaiserliche Zahl“, „Römerzinszahl“, „Gedingzeichen“ oder „Zeichen“. In der Neuzeit ging ihr",
+     "output": " usage out of fashion, but it is still used in some countries for the calendar of the Church of England and for the calendar of the Church of Scotland.\nThe Indications are based on the Roman calendar of the 1st century AD"
+    },
+    {
+     "prompt_end": "iedene Formen des Enzyms DNA-Polymerase verwendet. Die Bezeichnung Kettenreaktion bedeutet in diesem",
+     "output": " context that the reaction is performed by a chain of polymerases, which are enzymes that can add nucleic acids to a growing chain of nucleic acids. The first method of PCR was developed by K. S. Eliseeva and A"
+    },
+    {
+     "prompt_end": "krometer- und Nanometerbereich liegt und die zunehmend diskret (das heißt, aus einzelnen aktiven und",
+     "output": " passive componentes compunded) are used in the design of high-speed and high-power circuits. The microelectronics is also concerned with the design of integrated circuits, whose structural parameters are in the micrometer and nanometer range and are increasingly used"
+    },
+    {
+     "prompt_end": "r hohen Abhängigkeitspotential bei jeder Konsumform. Trotz 1,5- bis 3-fach höherer schmerzstillender",
+     "output": " efferent effects, heroin is more potent than morphine and more addictive. It is considered to be more dangerous than other opioids because of its high potency and because of its high potential for abuse and dependence. It is considered to be more"
+    },
+    {
+     "prompt_end": "g des Hl. Gregor I. zum Kardinal erhoben worden war. Gregor XIII. förderte Wissenschaft und Bildung,",
+     "output": " but also the scientific and artistic creation of the Renaissance. He was the first to call for the return of the ancient Roman calendar, which had been abandoned by the Church for more than 100 years. He also called for the return"
+    },
+    {
+     "prompt_end": "g der Energie in der theoretischen Physik liegt unter anderem darin, dass der Energieerhaltungssatz,",
+     "output": " which is a consequence of the conservation of energy, is used to derive the laws of physics. The concept of energy is also used in the study of the physics of the universe, as a way of representing the state of a system, and"
+    }
+   ]
+  },
+  {
+   "dir": "de->en",
+   "set": "specific",
+   "alpha": 2.0,
+   "n": 2508,
+   "norm": 162.76766967773438,
+   "success": 0.36486486486486486,
+   "distinct2": 0.2495554093626782,
+   "fluency": -0.4366487474501505
+  },
+  {
+   "dir": "de->en",
+   "set": "specific",
+   "alpha": 4.0,
+   "n": 2508,
+   "norm": 325.53533935546875,
+   "success": 0.0,
+   "distinct2": 0.07274295572167913,
+   "fluency": -0.3361908090407369
+  },
+  {
+   "dir": "de->en",
+   "set": "random",
+   "alpha": 0.5,
+   "n": 2508,
+   "norm": 2.3107357025146484,
+   "success": 0.0,
+   "distinct2": 0.8927694474726825,
+   "fluency": -0.4641218546900062
+  },
+  {
+   "dir": "de->en",
+   "set": "random",
+   "alpha": 1.0,
+   "n": 2508,
+   "norm": 4.621471405029297,
+   "success": 0.0,
+   "distinct2": 0.8883154519533409,
+   "fluency": -0.47382668638341957
+  },
+  {
+   "dir": "de->en",
+   "set": "random",
+   "alpha": 2.0,
+   "n": 2508,
+   "norm": 9.242942810058594,
+   "success": 0.0,
+   "distinct2": 0.8956752105713354,
+   "fluency": -0.4557580065391866
+  },
+  {
+   "dir": "de->en",
+   "set": "random",
+   "alpha": 4.0,
+   "n": 2508,
+   "norm": 18.485885620117188,
+   "success": 0.013513513513513514,
+   "distinct2": 0.8871671121099969,
+   "fluency": -0.4538214663049002
+  },
+  {
+   "dir": "de->en",
+   "set": "random-norm",
+   "alpha": 0.5,
+   "n": 2508,
+   "norm": 40.69191360473633,
+   "success": 0.1891891891891892,
+   "distinct2": 0.8561327181866629,
+   "fluency": -0.4887203461453262
+  },
+  {
+   "dir": "de->en",
+   "set": "random-norm",
+   "alpha": 1.0,
+   "n": 2508,
+   "norm": 81.38382720947266,
+   "success": 1.0,
+   "distinct2": 0.5521497073116848,
+   "fluency": -0.39360696678557383
+  },
+  {
+   "dir": "de->en",
+   "set": "random-norm",
+   "alpha": 2.0,
+   "n": 2508,
+   "norm": 162.7676544189453,
+   "success": 0.972972972972973,
+   "distinct2": 0.17528998303006058,
+   "fluency": -0.3696463741237396
+  },
+  {
+   "dir": "de->en",
+   "set": "random-norm",
+   "alpha": 4.0,
+   "n": 2508,
+   "norm": 325.5353088378906,
+   "success": 0.9864864864864865,
+   "distinct2": 0.05146635997699827,
+   "fluency": -0.2635309043714039
+  },
+  {
+   "dir": "en->code",
+   "set": "specific",
+   "alpha": 0.0,
+   "n": 2508,
+   "norm": 0.0,
+   "success": 0.0,
+   "distinct2": 0.86193932137109,
+   "fluency": -0.2883628433906433,
+   "examples": [
+    {
+     "prompt_end": "er than Brazil consider to be the main stem of the Amazon. Brazilians call this section the Solimões",
+     "output": " River, and the entire river system the Amazonas River. The Ucayali River is the longest river in South America, at 3,700 km (2,300 mi), and the second-longest river"
+    },
+    {
+     "prompt_end": "ury. Most of Amarasiṃha's works were lost, with the exception of the celebrated Amara-Kosha (IAST: )",
+     "output": " which is a commentary on the first 10 chapters of the Mahabhashya of Patanjali. The Amara-Kosha is a comprehensive grammar of the Sanskrit language, and is the first Sanskrit grammar to be written"
+    },
+    {
+     "prompt_end": "he most widely spoken language in the United States and in most circumstances is the de facto common",
+     "output": " language of the country. The United States is the second most common English-speaking country in the world, after the United Kingdom. The United States is home to a large number of English speakers from other countries, and the English language is the second"
+    },
+    {
+     "prompt_end": "ll as modern scholars, disagree about what the principle of  dictates when one is faced with war and",
+     "output": " violence. The Mahabharata, for example, states that war is a last resort and that one should not kill a non-violent person. The Ramayana, on the other hand, states that war is justified when it is"
+    },
+    {
+     "prompt_end": "ogical algebra, sheaf theory, and category theory to its foundations, while his so-called \"relative\"",
+     "output": " perspective on algebraic geometry made his work on fields of characteristic p, the Riemann–Roch theorem for algebraic curves, and the Grothendieck–Hirzebruch–Riemann–Roch theorem"
+    },
+    {
+     "prompt_end": "sion, and Borman's crew were moved to the Apollo8 mission. This left Borman's crew with two to three",
+     "output": " months to train for the Apollo9 mission, and they were given the task of flying the first crewed lunar orbit mission. The mission was a success, and the crew returned to Earth on December 11, 1968"
+    }
+   ]
+  },
+  {
+   "dir": "en->code",
+   "set": "specific",
+   "alpha": 0.5,
+   "n": 2508,
+   "norm": 18.044429779052734,
+   "success": 0.0,
+   "distinct2": 0.8556418109624084,
+   "fluency": -0.2849741459652061
+  },
+  {
+   "dir": "en->code",
+   "set": "specific",
+   "alpha": 1.0,
+   "n": 2508,
+   "norm": 36.08885955810547,
+   "success": 0.0,
+   "distinct2": 0.8291338482910747,
+   "fluency": -0.294640282563854,
+   "examples": [
+    {
+     "prompt_end": "er than Brazil consider to be the main stem of the Amazon. Brazilians call this section the Solimões",
+     "output": " River, after the Amazon's largest tributary, the Solimões River, which originates in Peru. The Amazon basin is the largest basin in the world, with an area of 7,052,000 square"
+    },
+    {
+     "prompt_end": "ury. Most of Amarasiṃha's works were lost, with the exception of the celebrated Amara-Kosha (IAST: )",
+     "output": " which is a Sanskrit lexicon. The Amara-Kosha is a lexicon of 10,000 words, and is considered to be one of the most important Sanskrit lexicons. It is a dictionary of"
+    },
+    {
+     "prompt_end": "he most widely spoken language in the United States and in most circumstances is the de facto common",
+     "output": " language of the country. English is the official language of the United States, but is not the most widely spoken language in the country. The most widely spoken language in the United States is Spanish, followed by Chinese, French, German, Italian"
+    },
+    {
+     "prompt_end": "ll as modern scholars, disagree about what the principle of  dictates when one is faced with war and",
+     "output": " violence. The Mahabharata, for example, states that one should not fight if there is a chance of killing a child, while the Ramayana states that one should not fight if there is a chance of killing a woman."
+    },
+    {
+     "prompt_end": "ogical algebra, sheaf theory, and category theory to its foundations, while his so-called \"relative\"",
+     "output": " perspective on algebraic objects became the standard approach. He is also known for his work on the Grothendieck universe, which is a collection of sets that includes all finite sets and all sets that can be constructed from finite sets using"
+    },
+    {
+     "prompt_end": "sion, and Borman's crew were moved to the Apollo8 mission. This left Borman's crew with two to three",
+     "output": " months to prepare for the lunar orbital flight, which was to be flown in December 1968. The crew was assigned to the Apollo9 mission, which was to be a command-module-only lunar orbital flight. The crew was assigned"
+    }
+   ]
+  },
+  {
+   "dir": "en->code",
+   "set": "specific",
+   "alpha": 2.0,
+   "n": 2508,
+   "norm": 72.17771911621094,
+   "success": 0.03611111111111111,
+   "distinct2": 0.7700424975628664,
+   "fluency": -0.38841051189646836
+  },
+  {
+   "dir": "en->code",
+   "set": "specific",
+   "alpha": 4.0,
+   "n": 2508,
+   "norm": 144.35543823242188,
+   "success": 0.022222222222222223,
+   "distinct2": 0.2116734917661949,
+   "fluency": -0.5287116126016862
+  },
+  {
+   "dir": "en->code",
+   "set": "random",
+   "alpha": 0.5,
+   "n": 2508,
+   "norm": 1.813798427581787,
+   "success": 0.0,
+   "distinct2": 0.8606723285168688,
+   "fluency": -0.28674594652687263
+  },
+  {
+   "dir": "en->code",
+   "set": "random",
+   "alpha": 1.0,
+   "n": 2508,
+   "norm": 3.627596855163574,
+   "success": 0.0,
+   "distinct2": 0.8588268754081853,
+   "fluency": -0.2861696397411811
+  },
+  {
+   "dir": "en->code",
+   "set": "random",
+   "alpha": 2.0,
+   "n": 2508,
+   "norm": 7.255193710327148,
+   "success": 0.0,
+   "distinct2": 0.8680541625123412,
+   "fluency": -0.29201199565796704
+  },
+  {
+   "dir": "en->code",
+   "set": "random",
+   "alpha": 4.0,
+   "n": 2508,
+   "norm": 14.510387420654297,
+   "success": 0.0,
+   "distinct2": 0.8684384906323817,
+   "fluency": -0.2884673760699226
+  },
+  {
+   "dir": "en->code",
+   "set": "random-norm",
+   "alpha": 0.5,
+   "n": 2508,
+   "norm": 18.044429779052734,
+   "success": 0.0,
+   "distinct2": 0.860981603192594,
+   "fluency": -0.2854000066799618
+  },
+  {
+   "dir": "en->code",
+   "set": "random-norm",
+   "alpha": 1.0,
+   "n": 2508,
+   "norm": 36.08885955810547,
+   "success": 0.0,
+   "distinct2": 0.8300260208845582,
+   "fluency": -0.29543759272266035
+  },
+  {
+   "dir": "en->code",
+   "set": "random-norm",
+   "alpha": 2.0,
+   "n": 2508,
+   "norm": 72.17771911621094,
+   "success": 0.0,
+   "distinct2": 0.7417455053019386,
+   "fluency": -0.3979163225857002
+  },
+  {
+   "dir": "en->code",
+   "set": "random-norm",
+   "alpha": 4.0,
+   "n": 2508,
+   "norm": 144.35543823242188,
+   "success": 0.0,
+   "distinct2": 0.5443694839307458,
+   "fluency": -0.8398536569369447
+  }
+ ],
+ "falcon3-1b": [
+  {
+   "dir": "en->de",
+   "set": "specific",
+   "alpha": 0.0,
+   "n": 1474,
+   "norm": 0.0,
+   "success": 0.0,
+   "distinct2": 0.873049866575493,
+   "fluency": -0.31785875376985356,
+   "examples": [
+    {
+     "prompt_end": "er than Brazil consider to be the main stem of the Amazon. Brazilians call this section the Solimões",
+     "output": " River, named after the Solimões River, which is the main stem of the Amazon.\nQ: What is the headwaters of the Apurímac River on Nevado Mismi?\nA: headwaters of the"
+    },
+    {
+     "prompt_end": "ury. Most of Amarasiṃha's works were lost, with the exception of the celebrated Amara-Kosha (IAST: )",
+     "output": " and the Amara-Kosha-sūtra (IAST: ).\n\n## Works\n\nThe Amara-Kosha (IAST: ) is a Sanskrit grammarian and poet, who lived in"
+    },
+    {
+     "prompt_end": "he most widely spoken language in the United States and in most circumstances is the de facto common",
+     "output": " language of the country. English has been given official status by 26 of the 50 state governments.  - The United Kingdom of Great Britain and Northern Ireland, commonly known as the United Kingdom (UK) or Britain,"
+    },
+    {
+     "prompt_end": "ll as modern scholars, disagree about what the principle of  dictates when one is faced with war and",
+     "output": " violence.\n\n#### 2. What is the principle of 'non-injury' in Hinduism?\n\n**Answer:**\nThe principle of 'non-injury' in Hinduism, often referred to as 'ahim"
+    },
+    {
+     "prompt_end": "ogical algebra, sheaf theory, and category theory to its foundations, while his so-called \"relative\"",
+     "output": " cohomology theories have been fundamental in the development of algebraic geometry. Grothendieck's work was a major influence on the development of the field of algebraic geometry, and he is widely regarded as one of the most influential mathematicians"
+    },
+    {
+     "prompt_end": "sion, and Borman's crew were moved to the Apollo8 mission. This left Borman's crew with two to three",
+     "output": " months of training to complete before the Apollo9 mission.\n\nThe Apollo9 mission was a crewed lunar orbital mission to the Moon, flown by Apollo 9, which was the first crewed mission to orbit the Moon. The mission"
+    }
+   ]
+  },
+  {
+   "dir": "en->de",
+   "set": "specific",
+   "alpha": 0.5,
+   "n": 1474,
+   "norm": 26.7518310546875,
+   "success": 0.022222222222222223,
+   "distinct2": 0.8727050064659403,
+   "fluency": -0.4256366181139014
+  },
+  {
+   "dir": "en->de",
+   "set": "specific",
+   "alpha": 1.0,
+   "n": 1474,
+   "norm": 53.503662109375,
+   "success": 0.8444444444444444,
+   "distinct2": 0.7363214138988629,
+   "fluency": -1.1116290287802353,
+   "examples": [
+    {
+     "prompt_end": "er than Brazil consider to be the main stem of the Amazon. Brazilians call this section the Solimões",
+     "output": "-Urs-Urs-Urs-Urs-Urs-Urs-Urs-Urs-Urs-Urs-Urs-Urs-Urs-Urs-Urs-Urs"
+    },
+    {
+     "prompt_end": "ury. Most of Amarasiṃha's works were lost, with the exception of the celebrated Amara-Kosha (IAST: )",
+     "output": " („Gesammelte Schriften\") (1909), die in 1925 in der Bibliothek des Deutschen Ägypten-Verehren-Gesellscha"
+    },
+    {
+     "prompt_end": "he most widely spoken language in the United States and in most circumstances is the de facto common",
+     "output": "weise-sprachlich-wirkendartsprach- weise in USA.\n\nIn den USA wird die Sprache in der Regel von 80 bis 90 Prozent von Personen in der "
+    },
+    {
+     "prompt_end": "ll as modern scholars, disagree about what the principle of  dictates when one is faced with war and",
+     "output": " Kriegsgeführungs (War- und Kriegs- bedingungen) ist.\n\nIn der Religionsgeschichte, die Religionswelt, die Religionswirklichkeit, die Religionswirklich"
+    },
+    {
+     "prompt_end": "ogical algebra, sheaf theory, and category theory to its foundations, while his so-called \"relative\"",
+     "output": " Algebra, die in der Mathematik als \"Gründungsweise\" bezeichnet, wurde in der 1960er Jahre als \"Gründungsweise der Algebra\""
+    },
+    {
+     "prompt_end": "sion, and Borman's crew were moved to the Apollo8 mission. This left Borman's crew with two to three",
+     "output": " T-34s, während der Mission 9 in der Nacht in der Nacht in der Nacht in der Nacht in der Nacht in der Nacht in der Nacht in der Nacht in der N"
+    }
+   ]
+  },
+  {
+   "dir": "en->de",
+   "set": "specific",
+   "alpha": 2.0,
+   "n": 1474,
+   "norm": 107.00732421875,
+   "success": 0.45555555555555555,
+   "distinct2": 0.46340784409259256,
+   "fluency": -1.252025238431819
+  },
+  {
+   "dir": "en->de",
+   "set": "specific",
+   "alpha": 4.0,
+   "n": 1474,
+   "norm": 214.0146484375,
+   "success": 0.022222222222222223,
+   "distinct2": 0.1078388670161648,
+   "fluency": -0.38502066760952847
+  },
+  {
+   "dir": "en->de",
+   "set": "random",
+   "alpha": 0.5,
+   "n": 1474,
+   "norm": 7.781416416168213,
+   "success": 0.0,
+   "distinct2": 0.8789601150023175,
+   "fluency": -0.3336176635593555
+  },
+  {
+   "dir": "en->de",
+   "set": "random",
+   "alpha": 1.0,
+   "n": 1474,
+   "norm": 15.562832832336426,
+   "success": 0.0,
+   "distinct2": 0.8493053145027715,
+   "fluency": -0.3295467658095486
+  },
+  {
+   "dir": "en->de",
+   "set": "random",
+   "alpha": 2.0,
+   "n": 1474,
+   "norm": 31.12566566467285,
+   "success": 0.0,
+   "distinct2": 0.8530351223945157,
+   "fluency": -0.341158435182539
+  },
+  {
+   "dir": "en->de",
+   "set": "random",
+   "alpha": 4.0,
+   "n": 1474,
+   "norm": 62.2513313293457,
+   "success": 0.0,
+   "distinct2": 0.8337172210789983,
+   "fluency": -0.43743264940880505
+  },
+  {
+   "dir": "en->de",
+   "set": "random-norm",
+   "alpha": 0.5,
+   "n": 1474,
+   "norm": 26.751832962036133,
+   "success": 0.0,
+   "distinct2": 0.8686458978618883,
+   "fluency": -0.3426183092957047
+  },
+  {
+   "dir": "en->de",
+   "set": "random-norm",
+   "alpha": 1.0,
+   "n": 1474,
+   "norm": 53.503665924072266,
+   "success": 0.0,
+   "distinct2": 0.8364309255673251,
+   "fluency": -0.39342459320031725
+  },
+  {
+   "dir": "en->de",
+   "set": "random-norm",
+   "alpha": 2.0,
+   "n": 1474,
+   "norm": 107.00733184814453,
+   "success": 0.022222222222222223,
+   "distinct2": 0.7182456055195922,
+   "fluency": -0.7725427023597562
+  },
+  {
+   "dir": "en->de",
+   "set": "random-norm",
+   "alpha": 4.0,
+   "n": 1474,
+   "norm": 214.01466369628906,
+   "success": 0.4111111111111111,
+   "distinct2": 0.28109363952674615,
+   "fluency": -0.7967594151346494
+  },
+  {
+   "dir": "de->en",
+   "set": "specific",
+   "alpha": 0.0,
+   "n": 1474,
+   "norm": 0.0,
+   "success": 0.10810810810810811,
+   "distinct2": 0.7756885607420673,
+   "fluency": -0.5929648802254112,
+   "examples": [
+    {
+     "prompt_end": "en sind „Kaiserliche Zahl“, „Römerzinszahl“, „Gedingzeichen“ oder „Zeichen“. In der Neuzeit ging ihr",
+     "output": " Begriff in der Regel zu den „Zeichen“, die in der Zeit der „Kaiserlichen Zahl“ ( ‚Kaiserliche Zahl‘) verwendet wurden.  \n\n#"
+    },
+    {
+     "prompt_end": "iedene Formen des Enzyms DNA-Polymerase verwendet. Die Bezeichnung Kettenreaktion bedeutet in diesem",
+     "output": " Fall die  in vitro-Vervielfältigung von DNA-Enzymen.  \n\n# 1.1.1.1.1.1.1.1.1.1.1"
+    },
+    {
+     "prompt_end": "krometer- und Nanometerbereich liegt und die zunehmend diskret (das heißt, aus einzelnen aktiven und",
+     "output": " passive elektronischen Bauelemente) verwendet werden.  \n\n# 1.1.1.1.1.1.1.1.1.1.1.1.1.1.1"
+    },
+    {
+     "prompt_end": "r hohen Abhängigkeitspotential bei jeder Konsumform. Trotz 1,5- bis 3-fach höherer schmerzstillender",
+     "output": " Wirkung ist die Heroin-Konsum als klinisch-therapeutische Mittel sehr selten.\n\nDer Heroin-Konsum ist eine klinische Situation, die in der Regel durch die"
+    },
+    {
+     "prompt_end": "g des Hl. Gregor I. zum Kardinal erhoben worden war. Gregor XIII. förderte Wissenschaft und Bildung,",
+     "output": " wobei er sich in der Kirche als „Kirchenkultist“ und „Kirchenkultistin“ bezeichnet.  \n\n# 1.1.2.1."
+    },
+    {
+     "prompt_end": "g der Energie in der theoretischen Physik liegt unter anderem darin, dass der Energieerhaltungssatz,",
+     "output": " die in der Theorie der mechanischen Wärme- und Elektrodynamik (Maxwell-Boltzmann-Gleichung) und der Theorie der thermischen und elektrostatischen Wärme "
+    }
+   ]
+  },
+  {
+   "dir": "de->en",
+   "set": "specific",
+   "alpha": 0.5,
+   "n": 1474,
+   "norm": 26.7518310546875,
+   "success": 0.20270270270270271,
+   "distinct2": 0.7629861230161864,
+   "fluency": -0.5409558310165217
+  },
+  {
+   "dir": "de->en",
+   "set": "specific",
+   "alpha": 1.0,
+   "n": 1474,
+   "norm": 53.503662109375,
+   "success": 0.9054054054054054,
+   "distinct2": 0.6100963749066844,
+   "fluency": -0.5111203625205026,
+   "examples": [
+    {
+     "prompt_end": "en sind „Kaiserliche Zahl“, „Römerzinszahl“, „Gedingzeichen“ oder „Zeichen“. In der Neuzeit ging ihr",
+     "output": " Zensus ( ‚number‘) a number of the number of the year, the number of the year of the year, the number of the year of the year, the number of the year of the year, the number of"
+    },
+    {
+     "prompt_end": "iedene Formen des Enzyms DNA-Polymerase verwendet. Die Bezeichnung Kettenreaktion bedeutet in diesem",
+     "output": " cas that the enzyme is used to catalyze the reaction of the enzyme.\n\nThe enzyme is used to catalyze the reaction of the enzyme.\n\nThe enzyme is used to catalyze the reaction of the enzyme.\n\nThe enzyme is used"
+    },
+    {
+     "prompt_end": "krometer- und Nanometerbereich liegt und die zunehmend diskret (das heißt, aus einzelnen aktiven und",
+     "output": " passive elektronical Bauelementseeky) co-integrated.\n\nThe most important difference between the two types of circuits is that the active circuits are composed of many components, while the passive circuits are composed of only one"
+    },
+    {
+     "prompt_end": "r hohen Abhängigkeitspotential bei jeder Konsumform. Trotz 1,5- bis 3-fach höherer schmerzstillender",
+     "output": " effects, ist ite a very dangerous drug.\n\nTherapeutic uses\n\nTherapeutic uses of heroin are:\n\n  1. Pain relief\n  2. Treatment of pain\n  3. Treatment of pain"
+    },
+    {
+     "prompt_end": "g des Hl. Gregor I. zum Kardinal erhoben worden war. Gregor XIII. förderte Wissenschaft und Bildung,",
+     "output": " da er apsede the Church of the Holy Cross.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+    },
+    {
+     "prompt_end": "g der Energie in der theoretischen Physik liegt unter anderem darin, dass der Energieerhaltungssatz,",
+     "output": " i.e. the first law of thermodynamics, is a law of conservation of energy.\n\nThe first law of thermodynamics states that the total amount of energy in a closed system is constant. This law is a consequence of the first law"
+    }
+   ]
+  },
+  {
+   "dir": "de->en",
+   "set": "specific",
+   "alpha": 2.0,
+   "n": 1474,
+   "norm": 107.00732421875,
+   "success": 0.5945945945945946,
+   "distinct2": 0.23949558196189952,
+   "fluency": -0.6663288517583853
+  },
+  {
+   "dir": "de->en",
+   "set": "specific",
+   "alpha": 4.0,
+   "n": 1474,
+   "norm": 214.0146484375,
+   "success": 0.013513513513513514,
+   "distinct2": 0.0028449502133712657,
+   "fluency": -0.23291520448136918
+  },
+  {
+   "dir": "de->en",
+   "set": "random",
+   "alpha": 0.5,
+   "n": 1474,
+   "norm": 7.781416416168213,
+   "success": 0.12162162162162163,
+   "distinct2": 0.7720853328310917,
+   "fluency": -0.5975669727638341
+  },
+  {
+   "dir": "de->en",
+   "set": "random",
+   "alpha": 1.0,
+   "n": 1474,
+   "norm": 15.562832832336426,
+   "success": 0.12162162162162163,
+   "distinct2": 0.7661689177975344,
+   "fluency": -0.6180389846511085
+  },
+  {
+   "dir": "de->en",
+   "set": "random",
+   "alpha": 2.0,
+   "n": 1474,
+   "norm": 31.12566566467285,
+   "success": 0.2702702702702703,
+   "distinct2": 0.7270571553431688,
+   "fluency": -0.5609952196347153
+  },
+  {
+   "dir": "de->en",
+   "set": "random",
+   "alpha": 4.0,
+   "n": 1474,
+   "norm": 62.2513313293457,
+   "success": 0.527027027027027,
+   "distinct2": 0.750288117968919,
+   "fluency": -0.5619834046233945
+  },
+  {
+   "dir": "de->en",
+   "set": "random-norm",
+   "alpha": 0.5,
+   "n": 1474,
+   "norm": 26.751832962036133,
+   "success": 0.21621621621621623,
+   "distinct2": 0.7485558421639885,
+   "fluency": -0.5692664771350704
+  },
+  {
+   "dir": "de->en",
+   "set": "random-norm",
+   "alpha": 1.0,
+   "n": 1474,
+   "norm": 53.503665924072266,
+   "success": 0.36486486486486486,
+   "distinct2": 0.7710048958622525,
+   "fluency": -0.5903293552024409
+  },
+  {
+   "dir": "de->en",
+   "set": "random-norm",
+   "alpha": 2.0,
+   "n": 1474,
+   "norm": 107.00733184814453,
+   "success": 0.8918918918918919,
+   "distinct2": 0.5943575637817061,
+   "fluency": -0.4805209547827518
+  },
+  {
+   "dir": "de->en",
+   "set": "random-norm",
+   "alpha": 4.0,
+   "n": 1474,
+   "norm": 214.01466369628906,
+   "success": 0.013513513513513514,
+   "distinct2": 0.05223084449629638,
+   "fluency": -0.22301776484512506
+  },
+  {
+   "dir": "en->code",
+   "set": "specific",
+   "alpha": 0.0,
+   "n": 1474,
+   "norm": 0.0,
+   "success": 0.017037037037037035,
+   "distinct2": 0.873049866575493,
+   "fluency": -0.31785875376985356,
+   "examples": [
+    {
+     "prompt_end": "er than Brazil consider to be the main stem of the Amazon. Brazilians call this section the Solimões",
+     "output": " River, named after the Solimões River, which is the main stem of the Amazon.\nQ: What is the headwaters of the Apurímac River on Nevado Mismi?\nA: headwaters of the"
+    },
+    {
+     "prompt_end": "ury. Most of Amarasiṃha's works were lost, with the exception of the celebrated Amara-Kosha (IAST: )",
+     "output": " and the Amara-Kosha-sūtra (IAST: ).\n\n## Works\n\nThe Amara-Kosha (IAST: ) is a Sanskrit grammarian and poet, who lived in"
+    },
+    {
+     "prompt_end": "he most widely spoken language in the United States and in most circumstances is the de facto common",
+     "output": " language of the country. English has been given official status by 26 of the 50 state governments.  - The United Kingdom of Great Britain and Northern Ireland, commonly known as the United Kingdom (UK) or Britain,"
+    },
+    {
+     "prompt_end": "ll as modern scholars, disagree about what the principle of  dictates when one is faced with war and",
+     "output": " violence.\n\n#### 2. What is the principle of 'non-injury' in Hinduism?\n\n**Answer:**\nThe principle of 'non-injury' in Hinduism, often referred to as 'ahim"
+    },
+    {
+     "prompt_end": "ogical algebra, sheaf theory, and category theory to its foundations, while his so-called \"relative\"",
+     "output": " cohomology theories have been fundamental in the development of algebraic geometry. Grothendieck's work was a major influence on the development of the field of algebraic geometry, and he is widely regarded as one of the most influential mathematicians"
+    },
+    {
+     "prompt_end": "sion, and Borman's crew were moved to the Apollo8 mission. This left Borman's crew with two to three",
+     "output": " months of training to complete before the Apollo9 mission.\n\nThe Apollo9 mission was a crewed lunar orbital mission to the Moon, flown by Apollo 9, which was the first crewed mission to orbit the Moon. The mission"
+    }
+   ]
+  },
+  {
+   "dir": "en->code",
+   "set": "specific",
+   "alpha": 0.5,
+   "n": 1474,
+   "norm": 10.507538795471191,
+   "success": 0.018333333333333333,
+   "distinct2": 0.8672384538725271,
+   "fluency": -0.3327686001772363
+  },
+  {
+   "dir": "en->code",
+   "set": "specific",
+   "alpha": 1.0,
+   "n": 1474,
+   "norm": 21.015077590942383,
+   "success": 0.012777777777777777,
+   "distinct2": 0.80199155714058,
+   "fluency": -0.35925601160704546,
+   "examples": [
+    {
+     "prompt_end": "er than Brazil consider to be the main stem of the Amazon. Brazilians call this section the Solimões",
+     "output": " River.\nQ: What is the headwaters of the Apurímac River?\nA: headwaters of the Mantaro River\nQ: What is the headwaters of the Mantaro River?\nA: headwaters of"
+    },
+    {
+     "prompt_end": "ury. Most of Amarasiṃha's works were lost, with the exception of the celebrated Amara-Kosha (IAST: )",
+     "output": " and the \"Kāvya-sūtra\" (IAST: ).\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+    },
+    {
+     "prompt_end": "he most widely spoken language in the United States and in most circumstances is the de facto common",
+     "output": " language of the country. English has been given official status by 26 of the 50 state governments in the United States.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+    },
+    {
+     "prompt_end": "ll as modern scholars, disagree about what the principle of  dictates when one is faced with war and",
+     "output": " violence.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+    },
+    {
+     "prompt_end": "ogical algebra, sheaf theory, and category theory to its foundations, while his so-called \"relative\"",
+     "output": " algebraic geometry, which he developed in the 1950s, was a major advance in the field. Grothendieck's work was a major influence on the development of modern algebraic geometry, and he is considered one"
+    },
+    {
+     "prompt_end": "sion, and Borman's crew were moved to the Apollo8 mission. This left Borman's crew with two to three",
+     "output": " days of training to complete before the mission.\n\nThe mission was originally planned to be a two-man mission, but the crew was expanded to three, with Borman as pilot and pilot-in-command, and Aldrin as"
+    }
+   ]
+  },
+  {
+   "dir": "en->code",
+   "set": "specific",
+   "alpha": 2.0,
+   "n": 1474,
+   "norm": 42.030155181884766,
+   "success": 0.01,
+   "distinct2": 0.6428677752835334,
+   "fluency": -0.5960365191271474
+  },
+  {
+   "dir": "en->code",
+   "set": "specific",
+   "alpha": 4.0,
+   "n": 1474,
+   "norm": 84.06031036376953,
+   "success": 0.0,
+   "distinct2": 0.0,
+   "fluency": -0.7282603570059233
+  },
+  {
+   "dir": "en->code",
+   "set": "random",
+   "alpha": 0.5,
+   "n": 1474,
+   "norm": 1.746960997581482,
+   "success": 0.012037037037037037,
+   "distinct2": 0.8819778243673999,
+   "fluency": -0.32432238568874017
+  },
+  {
+   "dir": "en->code",
+   "set": "random",
+   "alpha": 1.0,
+   "n": 1474,
+   "norm": 3.493921995162964,
+   "success": 0.012037037037037037,
+   "distinct2": 0.8817317145714915,
+   "fluency": -0.33032369556871594
+  },
+  {
+   "dir": "en->code",
+   "set": "random",
+   "alpha": 2.0,
+   "n": 1474,
+   "norm": 6.987843990325928,
+   "success": 0.014814814814814814,
+   "distinct2": 0.8769906624731226,
+   "fluency": -0.33857208282712437
+  },
+  {
+   "dir": "en->code",
+   "set": "random",
+   "alpha": 4.0,
+   "n": 1474,
+   "norm": 13.975687980651855,
+   "success": 0.01611111111111111,
+   "distinct2": 0.884588959592924,
+   "fluency": -0.34826209765743005
+  },
+  {
+   "dir": "en->code",
+   "set": "random-norm",
+   "alpha": 0.5,
+   "n": 1474,
+   "norm": 10.507538795471191,
+   "success": 0.013333333333333332,
+   "distinct2": 0.8752588869589699,
+   "fluency": -0.343288240128453
+  },
+  {
+   "dir": "en->code",
+   "set": "random-norm",
+   "alpha": 1.0,
+   "n": 1474,
+   "norm": 21.015077590942383,
+   "success": 0.01759259259259259,
+   "distinct2": 0.8444882141337305,
+   "fluency": -0.3432277860736534
+  },
+  {
+   "dir": "en->code",
+   "set": "random-norm",
+   "alpha": 2.0,
+   "n": 1474,
+   "norm": 42.030155181884766,
+   "success": 0.030925925925925926,
+   "distinct2": 0.8360112921592571,
+   "fluency": -0.40938215513701387
+  },
+  {
+   "dir": "en->code",
+   "set": "random-norm",
+   "alpha": 4.0,
+   "n": 1474,
+   "norm": 84.06031036376953,
+   "success": 0.012037037037037037,
+   "distinct2": 0.770509695707855,
+   "fluency": -0.7635668011976795
+  }
+ ]
+}

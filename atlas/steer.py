@@ -291,5 +291,34 @@ def report():
     print(out)
 
 
+def distinct2(g):
+    """Share of distinct word bigrams: low means the output loops. Needed
+    because the judge scores repetitive gibberish as fluent (predictable)."""
+    import re
+    w = re.findall(r"\w+", g.lower())
+    b = list(zip(w, w[1:]))
+    return len(set(b)) / len(b) if len(b) >= 3 else 0.0
+
+
+def summary():
+    """results/steer_summary.json: per model, direction, set and alpha the
+    success rate, distinct-bigram share and judge fluency, plus examples."""
+    from pathlib import Path
+    from .config import data_dir
+    out = {}
+    for m in MODELS_STEERED():
+        res = json.loads((data_dir(m) / "steer.json").read_text())
+        rows = []
+        for r in res["runs"]:
+            row = {k: r[k] for k in ("dir", "set", "alpha", "n", "norm", "success")}
+            row["distinct2"] = float(np.mean([distinct2(g) for g in r["gens"]]))
+            row["fluency"] = r.get("fluency")
+            if r["set"] == "specific" and r["alpha"] in (0.0, 1.0):
+                row["examples"] = [dict(prompt_end=p[-100:], output=g) for p, g in zip(r["prompts"][:6], r["gens"][:6])]
+            rows.append(row)
+        out[m] = rows
+    Path("results/steer_summary.json").write_text(json.dumps(out, indent=1, ensure_ascii=False))
+
+
 if __name__ == "__main__":
-    {"run": run, "judge": judge, "report": report}[sys.argv[1]]()
+    {"run": run, "judge": judge, "report": report, "summary": summary}[sys.argv[1]]()
